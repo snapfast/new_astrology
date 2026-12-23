@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Akshar, Sen } from "next/font/google";
+import localFont from "next/font/local";
 import { GoogleAnalytics } from '@next/third-parties/google'
 import JsonLd from "@/components/JsonLd";
 import BackToTop from "@/components/BackToTop";
@@ -9,17 +9,25 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { getAlternates } from "@/lib/seo";
 import "./globals.css";
 
-const akshar = Akshar({
-  subsets: ["latin", "devanagari"],
+const akshar = localFont({
+  src: [
+    { path: "../fonts/akshar-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/akshar-500.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/akshar-600.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/akshar-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-akshar",
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const sen = Sen({
-  subsets: ["latin"],
+const sen = localFont({
+  src: [
+    { path: "../fonts/sen-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/sen-500.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/sen-600.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/sen-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-sen",
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
