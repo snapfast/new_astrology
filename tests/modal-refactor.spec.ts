@@ -8,6 +8,15 @@ test('BookConsultationModal text reduction and booking page enhancements', async
   await expect(page.getByText('30 Minutes Consultation')).toBeVisible();
   await expect(page.getByText('Schedule Reading on Calendly').first()).toBeVisible();
 
+  // Verify booking and donation CTAs are paired at top and bottom
+  const donateButtons = page.getByRole('link', { name: /Donate \(Pay What You Feel\)/i });
+  await expect(donateButtons).toHaveCount(2);
+  await expect(donateButtons.first()).toHaveAttribute('href', '/donate');
+  await expect(donateButtons.nth(1)).toHaveAttribute('href', '/donate');
+  await expect(page.getByRole('link', { name: /Open Donate Page \(UPI QR Code\)/i })).toHaveAttribute('href', '/donate');
+  await expect(page.getByText(/bless us with your kind words on/i).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: /Reviews page/i }).first()).toHaveAttribute('href', '/reviews');
+
   // Verify donation-based & pay-what-you-feel booking instructions
   await expect(page.getByText('Purely Donation-Based · Pay What You Feel')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'How It Works (Pay What You Feel)' })).toBeVisible();

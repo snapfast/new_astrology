@@ -86,8 +86,12 @@ const TRANSLATIONS = {
             <>
               Contribute any amount you feel genuinely comfortable sharing—before or after your reading—via UPI or PayPal (
               <a href="#payment-details" className="text-primary underline hover:opacity-80 transition-opacity font-medium">
-                view donation details below
+                view details below
               </a>
+              {' '}or visit our{' '}
+              <Link href="/donate" className="text-primary underline hover:opacity-80 transition-opacity font-medium">
+                Donate page
+              </Link>
               ). There is no minimum or fixed fee, and sending a screenshot is optional.
             </>
           )
@@ -109,6 +113,8 @@ const TRANSLATIONS = {
     upiId: "rahul.bali@ybl",
     paypalLabel: "PayPal (International):",
     paypalEmail: "rahulbaliastrology@gmail.com",
+    donateCtaText: "Donate (Pay What You Feel)",
+    donateQrBtnText: "Open Donate Page (UPI QR Code)",
     scheduleBtnText: "Schedule Reading on Calendly",
     copied: "Copied!",
     calendlyUrl: "https://calendly.com/rahulbaliastrology/kundli/",
@@ -117,7 +123,7 @@ const TRANSLATIONS = {
       items: [
         {
           q: "How much does a consultation cost?",
-          a: "Nothing fixed—consultations are purely donation-based (pay what you feel). No upfront payment or minimum contribution is required to schedule a session. You are welcome to offer any voluntary amount via UPI or PayPal before or after your reading."
+          a: "Nothing fixed—consultations are purely donation-based (pay what you feel). No upfront payment or minimum contribution is required to schedule a session. You are welcome to offer any voluntary amount via UPI or PayPal before or after your reading—and if you don't have any donation, simply bless us with your kind words on our Reviews page."
         },
         {
           q: "What if I do not have my exact birth time?",
@@ -183,6 +189,60 @@ const CopyableField: FC<{ value: string; label: string; copiedLabel: string }> =
   );
 };
 
+interface BookingActionButtonsProps {
+  calendlyUrl: string;
+  scheduleBtnText: string;
+  donateCtaText: string;
+  placement: 'top' | 'bottom';
+}
+
+const BookingActionButtons: FC<BookingActionButtonsProps> = ({
+  calendlyUrl,
+  scheduleBtnText,
+  donateCtaText,
+  placement,
+}) => (
+  <div className="flex flex-col items-center">
+    <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
+      <ScheduleButton
+        href={calendlyUrl}
+        onClick={() => {
+          sendGAEvent({ event: 'action_click', action_name: `calendly_reading_page_${placement}_click` });
+        }}
+        className="inline-flex items-center justify-center px-8 py-4 bg-primary text-white rounded-full font-medium font-label transition-all active:scale-95 hover:bg-primary/90 shadow-lg shadow-primary/10 text-xs md:text-sm tracking-wider w-full sm:w-auto"
+      >
+        {scheduleBtnText}
+      </ScheduleButton>
+      <Link
+        href="/donate"
+        onClick={() => {
+          sendGAEvent({ event: 'action_click', action_name: `book_reading_donate_${placement}_click` });
+        }}
+        className="btn-secondary inline-flex items-center justify-center gap-2 px-7 py-4 text-xs md:text-sm tracking-wider w-full sm:w-auto"
+      >
+        <span className="material-symbols-outlined text-base" aria-hidden="true">favorite</span>
+        <span>{donateCtaText}</span>
+      </Link>
+    </div>
+    <p className="text-xs font-body text-on-surface/70 mt-3">
+      No fixed fee or upfront payment required • Instant calendar confirmation worldwide
+    </p>
+    <p className="text-xs md:text-sm font-body text-on-surface/80 mt-2 max-w-lg text-center leading-relaxed">
+      If you don&apos;t have any donation, simply bless us with your kind words on our{' '}
+      <Link
+        href="/reviews"
+        onClick={() => {
+          sendGAEvent({ event: 'action_click', action_name: `book_reading_reviews_${placement}_click` });
+        }}
+        className="text-primary underline hover:opacity-80 transition-opacity font-medium"
+      >
+        Reviews page
+      </Link>
+      .
+    </p>
+  </div>
+);
+
 const BookReadingClientPage: FC = () => {
   const t = TRANSLATIONS.en;
 
@@ -202,20 +262,12 @@ const BookReadingClientPage: FC = () => {
               {t.donationBadge}
             </span>
           </div>
-          <div className="flex flex-col items-center">
-            <ScheduleButton
-              href={t.calendlyUrl}
-              onClick={() => {
-                sendGAEvent({ event: 'action_click', action_name: 'calendly_reading_page_top_click' });
-              }}
-              className="inline-flex items-center justify-center px-8 py-4 bg-primary text-white rounded-full font-medium font-label transition-all active:scale-95 hover:bg-primary/90 shadow-lg shadow-primary/10 text-xs md:text-sm tracking-wider"
-            >
-              {t.scheduleBtnText}
-            </ScheduleButton>
-            <p className="text-xs font-body text-on-surface/70 mt-3">
-              No fixed fee or upfront payment required • Instant calendar confirmation worldwide
-            </p>
-          </div>
+          <BookingActionButtons
+            calendlyUrl={t.calendlyUrl}
+            scheduleBtnText={t.scheduleBtnText}
+            donateCtaText={t.donateCtaText}
+            placement="top"
+          />
         </div>
       </PageHeader>
 
@@ -335,6 +387,39 @@ const BookReadingClientPage: FC = () => {
               label={t.paypalLabel}
               copiedLabel={t.copied}
             />
+            <div className="pt-2">
+              <Link
+                href="/donate"
+                onClick={() => {
+                  sendGAEvent({ event: 'action_click', action_name: 'book_reading_payment_card_donate_click' });
+                }}
+                className="btn-secondary inline-flex items-center justify-center gap-2 px-6 py-3 text-xs md:text-sm tracking-wider"
+              >
+                <span className="material-symbols-outlined text-base" aria-hidden="true">favorite</span>
+                <span>{t.donateQrBtnText}</span>
+                <span className="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+              </Link>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-surface-container-lowest border border-outline/20 flex items-start gap-3">
+              <span className="material-symbols-outlined text-accent text-lg shrink-0 mt-0.5 font-variation-fill" aria-hidden="true">star</span>
+              <p className="text-xs md:text-sm font-body text-on-surface/85 leading-relaxed">
+                <strong>No donation to offer right now?</strong> That is completely okay—if you don&apos;t have any donation, simply bless us with your kind words on the{' '}
+                <Link href="/reviews" className="text-primary underline hover:opacity-80 transition-opacity font-medium">
+                  Reviews page
+                </Link>
+                {' '}or{' '}
+                <a
+                  href="https://g.page/r/CXBUAJqKmqoBEB0/review"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline hover:opacity-80 transition-opacity font-medium"
+                >
+                  leave a Google review
+                </a>
+                .
+              </p>
+            </div>
           </div>
         </section>
 
@@ -363,20 +448,17 @@ const BookReadingClientPage: FC = () => {
           <h2 className="text-2xl md:text-3xl font-normal font-headline text-on-surface">
             Schedule Your Reading
           </h2>
+          <p className="text-sm font-body text-on-surface/80 max-w-xl mx-auto">
+            Book your preferred time on Calendly first, then contribute whatever feels right via our voluntary donation options.
+          </p>
 
-          <div className="pt-2 flex flex-col items-center">
-            <ScheduleButton
-              href={t.calendlyUrl}
-              onClick={() => {
-                sendGAEvent({ event: 'action_click', action_name: 'calendly_reading_page_bottom_click' });
-              }}
-              className="inline-flex items-center justify-center px-8 py-4 bg-primary text-white rounded-full font-medium font-label transition-all active:scale-95 hover:bg-primary/90 shadow-lg shadow-primary/10 text-xs md:text-sm tracking-wider"
-            >
-              {t.scheduleBtnText}
-            </ScheduleButton>
-            <p className="text-xs font-body text-on-surface/60 mt-3">
-              Instant calendar confirmation with automatic time zone adjustment worldwide
-            </p>
+          <div className="pt-2">
+            <BookingActionButtons
+              calendlyUrl={t.calendlyUrl}
+              scheduleBtnText={t.scheduleBtnText}
+              donateCtaText={t.donateCtaText}
+              placement="bottom"
+            />
           </div>
         </section>
 
