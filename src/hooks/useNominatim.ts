@@ -45,7 +45,10 @@ export function useNominatim() {
     const cacheKey = query.trim().toLowerCase();
 
     if (cacheKey.length < 2) {
+      if (searchTimeoutRef.current) clearTimeout(searchTimeoutRef.current);
+      if (abortControllerRef.current) abortControllerRef.current.abort();
       setSuggestions([]);
+      setIsSearching(false);
       return;
     }
 
@@ -55,6 +58,7 @@ export function useNominatim() {
     searchTimeoutRef.current = setTimeout(async () => {
       if (SUGGESTIONS_CACHE.has(cacheKey)) {
         setSuggestions(SUGGESTIONS_CACHE.get(cacheKey) || []);
+        setIsSearching(false);
         return;
       }
 
@@ -67,6 +71,9 @@ export function useNominatim() {
           `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&addressdetails=1&limit=5&featuretype=city`,
           { signal: controller.signal }
         );
+        if (!response.ok) {
+          throw new Error(`Nominatim API error: ${response.status}`);
+        }
         const data = await response.json();
 
         const uniqueCitiesMap = data.reduce((map: Map<string, Suggestion>, item: NominatimItem) => {

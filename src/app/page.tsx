@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description: "Book a Vedic Astrology consultation with Pandit Rahul Bali Ji. 5 star Google rating service offering clear guidance and practical remedies.",
   keywords: [
     "vedic astrology", "consultation", "rahul bali ji", "pandit rahul bali ji", "google rating",
-    "5 star google rating", "clear guidance", "practical remedies", "book consultation", "star star star star star",
+    "5 star google rating", "clear guidance", "practical remedies", "book consultation",
     "bali", "astro", "astrology", "Janam Kundli", "D9 Navamsha", "Panch Pakshi"
   ],
   alternates: getAlternates("/"),

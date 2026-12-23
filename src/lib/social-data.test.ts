@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { SOCIAL_PROFILES } from './social-data.ts';
 
 test('SOCIAL_PROFILES contains all expected platforms', () => {
-  const expectedPlatforms = ['threads', 'instagram', 'facebook', 'youtube', 'linkedin', 'tumblr', 'reddit'];
+  const expectedPlatforms = ['threads', 'instagram', 'facebook', 'youtube', 'linkedin', 'tumblr', 'reddit', 'x'];
   const actualPlatforms = Object.keys(SOCIAL_PROFILES);
 
   for (const platform of expectedPlatforms) {

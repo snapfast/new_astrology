@@ -111,7 +111,10 @@ const KPHoraryGeneration = ({ className = "", initialValues, isUpdate = false, o
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  const hasEditedPobRef = useRef(false);
+
   useEffect(() => {
+    if (!hasEditedPobRef.current) return;
     fetchSuggestions(pob);
   }, [pob, fetchSuggestions]);
 
@@ -142,12 +145,19 @@ const KPHoraryGeneration = ({ className = "", initialValues, isUpdate = false, o
     if (!dob) newErrors.dob = t.errorDob;
     if (!tob) newErrors.tob = t.errorTob;
     if (!coords) newErrors.pob = t.errorPob;
+    if (kpNumber.trim()) {
+      const parsedKp = Number(kpNumber);
+      if (!Number.isInteger(parsedKp) || parsedKp < 1 || parsedKp > 249) {
+        newErrors.kpNumber = 'KP Horary Number must be a whole number between 1 and 249';
+      }
+    }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const onProfileSelect = (item: StoredChartData) => {
+    hasEditedPobRef.current = false;
     setName(item.name);
     if (item.dob) {
       const parts = item.dob.split('-');
@@ -182,6 +192,7 @@ const KPHoraryGeneration = ({ className = "", initialValues, isUpdate = false, o
     } else if (e.key === 'Enter' && activeSuggestionIndex >= 0) {
       e.preventDefault();
       const suggestion = suggestions[activeSuggestionIndex];
+      hasEditedPobRef.current = false;
       setPob(suggestion.name);
       setCoords({ lat: suggestion.lat, lon: suggestion.lon });
       setShowSuggestions(false);
@@ -249,7 +260,8 @@ const KPHoraryGeneration = ({ className = "", initialValues, isUpdate = false, o
                tob !== initialValues.tob ||
                pob !== initialValues.pob ||
                coords.lat !== initialValues.lat ||
-               coords.lon !== initialValues.lon) {
+               coords.lon !== initialValues.lon ||
+               kpNumber !== (initialValues.kpNumber || '')) {
                hasChanged = true;
            }
         } else {
@@ -279,6 +291,11 @@ const KPHoraryGeneration = ({ className = "", initialValues, isUpdate = false, o
               <div
                 className="space-y-1.5 relative"
                 ref={historyRef}
+                onBlur={(e) => {
+                  if (e.relatedTarget && !historyRef.current?.contains(e.relatedTarget as Node)) {
+                    setShowHistory(false);
+                  }
+                }}
               >
                 <label htmlFor="full-name" className={`text-[9px] md:text-[10px] font-medium text-on-surface uppercase ml-1 font-label ${lang === 'en' ? 'tracking-wider' : ''}`}>{t.labelName}</label>
                 <div role="combobox" aria-expanded={showHistory && filteredHistory.length > 0} aria-haspopup="listbox" aria-controls="history-listbox">
@@ -345,17 +362,21 @@ const KPHoraryGeneration = ({ className = "", initialValues, isUpdate = false, o
                 <div className="relative">
                   <input
                     id="kpNumber"
+                    name="kpNumber"
                     type="number"
                     min="1"
                     max="249"
                     value={kpNumber}
                     onChange={(e) => { setKpNumber(e.target.value); }}
                     placeholder="e.g. 108"
-                    className="w-full pl-4 pr-10 py-2.5 md:py-3 bg-white border border-outline rounded-full focus:ring-1 focus:ring-accent/20 text-on-surface text-xs md:text-sm font-body"
+                    className={`w-full pl-4 pr-10 py-2.5 md:py-3 bg-white border ${errors.kpNumber ? 'border-red-500' : 'border-outline'} rounded-full focus:ring-1 focus:ring-accent/20 text-on-surface text-xs md:text-sm font-body`}
+                    aria-invalid={!!errors.kpNumber}
+                    aria-describedby={errors.kpNumber ? "kpNumber-error" : undefined}
                   />
                   <span className="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface/60 pointer-events-none text-base z-20" aria-hidden="true">format_list_numbered</span>
                 </div>
-                <div className="absolute left-0 top-full mt-2 w-[240px] p-2.5 bg-surface text-on-surface text-[10px] md:text-xs rounded-xl shadow-lg border border-outline/20 opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all z-30 font-body leading-relaxed">
+                {errors.kpNumber && <p id="kpNumber-error" className="text-[9px] text-red-500 ml-3 font-body" role="alert">{errors.kpNumber}</p>}
+                <div className="absolute left-0 top-full mt-2 w-[240px] p-2.5 bg-surface text-on-surface text-[10px] md:text-xs rounded-xl shadow-lg border border-outline/20 opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:visible transition-all z-30 font-body leading-relaxed">
                   {t.kpTooltip}
                   <div className="absolute bottom-full left-6 -mb-px border-4 border-transparent border-b-surface"></div>
                 </div>
@@ -406,7 +427,15 @@ const KPHoraryGeneration = ({ className = "", initialValues, isUpdate = false, o
                 </div>
                 {errors.tob && <p id="tob-error" className="text-[9px] text-red-500 ml-3 font-body" role="alert">{errors.tob}</p>}
               </div>
-              <div className="space-y-1.5 relative" ref={suggestionRef}>
+              <div
+                className="space-y-1.5 relative"
+                ref={suggestionRef}
+                onBlur={(e) => {
+                  if (e.relatedTarget && !suggestionRef.current?.contains(e.relatedTarget as Node)) {
+                    setShowSuggestions(false);
+                  }
+                }}
+              >
                 <label htmlFor="pob-input" className="text-[9px] md:text-[10px] font-medium text-on-surface uppercase ml-1 font-label tracking-wider">{t.labelPob}</label>
                 <div role="combobox" aria-expanded={showSuggestions && (suggestions.length > 0 || isLoading)} aria-haspopup="listbox" aria-controls="suggestions-listbox">
                   <input
@@ -414,6 +443,7 @@ const KPHoraryGeneration = ({ className = "", initialValues, isUpdate = false, o
                     name="pob"
                     value={pob}
                     onChange={(e) => {
+                      hasEditedPobRef.current = true;
                       setPob(e.target.value);
                       setCoords(null);
                       setShowSuggestions(true);
@@ -446,6 +476,7 @@ const KPHoraryGeneration = ({ className = "", initialValues, isUpdate = false, o
                             <button
                               type="button"
                               onClick={() => {
+                                hasEditedPobRef.current = false;
                                 setPob(suggestion.name);
                                 setCoords({ lat: suggestion.lat, lon: suggestion.lon });
                                 setShowSuggestions(false);
@@ -473,7 +504,7 @@ const KPHoraryGeneration = ({ className = "", initialValues, isUpdate = false, o
                     aria-label={isSubmitting ? t.loading : t.submitBtn}
                   >
                     {isSubmitting ? (
-                      <div className="loading-spinner text-accent"></div>
+                      <div className="loading-spinner text-white"></div>
                     ) : (
                       t.submitBtn
                     )}

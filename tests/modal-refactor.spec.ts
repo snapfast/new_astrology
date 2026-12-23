@@ -9,7 +9,7 @@ test('BookConsultationModal text reduction and booking page enhancements', async
   await expect(page.getByText('Schedule Reading on Calendly').first()).toBeVisible();
 
   // Verify updated scheduling guidance sequence
-  await expect(page.getByText('Pick a convenient date, time slot, and consultation type')).toBeVisible();
+  await expect(page.getByText('Select your preferred date, time slot, and consultation type')).toBeVisible();
   await expect(page.getByText('Complete the recommended Dakshina')).toBeVisible();
 
   // Verify newly added Frequently Asked Questions

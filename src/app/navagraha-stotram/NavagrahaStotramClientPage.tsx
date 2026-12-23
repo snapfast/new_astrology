@@ -2,6 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import PageHeader from '@/components/PageHeader';
 import ExploreTools from '@/components/ExploreTools';
 
@@ -165,7 +167,7 @@ const STOTRA_VERSES: StotraVerse[] = [
     ],
     transliteration: [
       'palāśapuṣpasaṅkāśaṁ tārakāgrahamastakam |',
-      'raudraṁ raudrAtmakaṁ ghoraṁ taṁ ketuṁ praṇamāmyaham || 9 ||'
+      'raudraṁ raudrātmakaṁ ghoraṁ taṁ ketuṁ praṇamāmyaham || 9 ||'
     ],
     meaning:
       'I prostrate before Ketu, resembling the flame-colored Palasha flower, the crest of the stars and planets, fierce and awe-inspiring.'
@@ -220,6 +222,7 @@ const PHALASHRUTI_VERSES = [
 const NavagrahaStotramClientPage = () => {
   return (
     <main className="min-h-screen bg-background">
+      <Navbar />
       <PageHeader
         title="नवग्रहस्तोत्रम् (Navagraha Stotram)"
         subtitle="Vedic Hymn"
@@ -362,6 +365,7 @@ const NavagrahaStotramClientPage = () => {
 
       {/* Explore More Tools Section */}
       <ExploreTools currentPath="/navagraha-stotram" />
+      <Footer />
     </main>
   );
 };

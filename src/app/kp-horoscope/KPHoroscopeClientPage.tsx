@@ -1,11 +1,13 @@
 "use client";
 
 import { Suspense, useState, useMemo } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import KundliChart from "@/components/KundliChart";
+import ExploreTools from "@/components/ExploreTools";
 import { generateAstrologyData } from "@/lib/astrology";
 import { generateKPAstrologyData } from "@/lib/kp";
 import * as Ast from "astronomy-engine";
@@ -120,8 +122,8 @@ const HoroscopeContent = () => {
   const name = sanitize(searchParams.get("name"), 100) || "Guest";
   const dob = sanitizeDate(searchParams.get("dob")) || "";
   const tob = sanitizeTime(searchParams.get("tob")) || "";
-  const lat = sanitizeCoord(searchParams.get("lat")) || "";
-  const lon = sanitizeCoord(searchParams.get("lon")) || "";
+  const lat = sanitizeCoord(searchParams.get("lat")) || "28.6139";
+  const lon = sanitizeCoord(searchParams.get("lon")) || "77.2090";
   const kpNumber = searchParams.get("kpNumber") || "";
 
   const standardChartData = useMemo(
@@ -138,7 +140,9 @@ const HoroscopeContent = () => {
       const dateObj = new Date(Date.UTC(y, m - 1, d, h, min - 330));
       if (isNaN(dateObj.getTime())) return null;
       const time = Ast.MakeTime(dateObj);
-      return generateKPAstrologyData(time, parseFloat(lat), parseFloat(lon), parseInt(kpNumber, 10));
+      const parsedKp = kpNumber.trim() ? parseInt(kpNumber, 10) : NaN;
+      const kpHoraryNum = !isNaN(parsedKp) && parsedKp >= 1 && parsedKp <= 249 ? parsedKp : undefined;
+      return generateKPAstrologyData(time, parseFloat(lat), parseFloat(lon), kpHoraryNum);
     },
     [dob, tob, lat, lon, kpNumber],
   );
@@ -199,6 +203,20 @@ const HoroscopeContent = () => {
             </span>
             <span>{t.compactView}</span>
           </button>
+
+          <Link
+            href="/kp-horary"
+            className={`btn-secondary h-8 px-3 text-[10px] md:text-xs font-label flex items-center justify-center gap-1.5 ${lang === "en" ? "tracking-widest" : ""}`}
+            title={t.generateNew}
+          >
+            <span
+              className="material-symbols-outlined text-[16px]"
+              aria-hidden="true"
+            >
+              edit
+            </span>
+            <span>{t.generateNew}</span>
+          </Link>
 
           <button
             onClick={handleShare}
@@ -393,6 +411,8 @@ const HoroscopeContent = () => {
             </p>
           </div>
         </div>
+
+        <ExploreTools currentPath="/kp-horoscope" className="mt-10 md:mt-12 print:hidden" />
       </div>
     </>
   );

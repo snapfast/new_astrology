@@ -108,7 +108,10 @@ const ChartGeneration = ({ className = "", initialValues, isUpdate = false, onCl
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  const hasEditedPobRef = useRef(false);
+
   useEffect(() => {
+    if (!hasEditedPobRef.current) return;
     fetchSuggestions(pob);
   }, [pob, fetchSuggestions]);
 
@@ -145,6 +148,7 @@ const ChartGeneration = ({ className = "", initialValues, isUpdate = false, onCl
   };
 
   const onProfileSelect = (item: StoredChartData) => {
+    hasEditedPobRef.current = false;
     setName(item.name);
     if (item.dob) {
       const parts = item.dob.split('-');
@@ -176,6 +180,7 @@ const ChartGeneration = ({ className = "", initialValues, isUpdate = false, onCl
     } else if (e.key === 'Enter' && activeSuggestionIndex >= 0) {
       e.preventDefault();
       const suggestion = suggestions[activeSuggestionIndex];
+      hasEditedPobRef.current = false;
       setPob(suggestion.name);
       setCoords({ lat: suggestion.lat, lon: suggestion.lon });
       setShowSuggestions(false);
@@ -275,6 +280,11 @@ const ChartGeneration = ({ className = "", initialValues, isUpdate = false, onCl
               <div
                 className="space-y-1.5 relative"
                 ref={historyRef}
+                onBlur={(e) => {
+                  if (e.relatedTarget && !historyRef.current?.contains(e.relatedTarget as Node)) {
+                    setShowHistory(false);
+                  }
+                }}
               >
                 <label htmlFor="full-name" className={`text-[9px] md:text-[10px] font-medium text-on-surface uppercase ml-1 font-label ${lang === 'en' ? 'tracking-wider' : ''}`}>{t.labelName}</label>
                 <div role="combobox" aria-expanded={showHistory && filteredHistory.length > 0} aria-haspopup="listbox" aria-controls="history-listbox">
@@ -378,7 +388,15 @@ const ChartGeneration = ({ className = "", initialValues, isUpdate = false, onCl
                 </div>
                 {errors.tob && <p id="tob-error" className="text-[9px] text-red-500 ml-3 font-body" role="alert">{errors.tob}</p>}
               </div>
-              <div className="space-y-1.5 relative" ref={suggestionRef}>
+              <div
+                className="space-y-1.5 relative"
+                ref={suggestionRef}
+                onBlur={(e) => {
+                  if (e.relatedTarget && !suggestionRef.current?.contains(e.relatedTarget as Node)) {
+                    setShowSuggestions(false);
+                  }
+                }}
+              >
                 <label htmlFor="pob-input" className="text-[9px] md:text-[10px] font-medium text-on-surface uppercase ml-1 font-label tracking-wider">{t.labelPob}</label>
                 <div role="combobox" aria-expanded={showSuggestions && (suggestions.length > 0 || isLoading)} aria-haspopup="listbox" aria-controls="suggestions-listbox">
                   <input
@@ -386,6 +404,7 @@ const ChartGeneration = ({ className = "", initialValues, isUpdate = false, onCl
                     name="pob"
                     value={pob}
                     onChange={(e) => {
+                      hasEditedPobRef.current = true;
                       setPob(e.target.value);
                       setCoords(null);
                       setShowSuggestions(true);
@@ -418,6 +437,7 @@ const ChartGeneration = ({ className = "", initialValues, isUpdate = false, onCl
                             <button
                               type="button"
                               onClick={() => {
+                                hasEditedPobRef.current = false;
                                 setPob(suggestion.name);
                                 setCoords({ lat: suggestion.lat, lon: suggestion.lon });
                                 setShowSuggestions(false);
@@ -445,7 +465,7 @@ const ChartGeneration = ({ className = "", initialValues, isUpdate = false, onCl
                     aria-label={isSubmitting ? t.loading : t.submitBtn}
                   >
                     {isSubmitting ? (
-                      <div className="loading-spinner text-accent"></div>
+                      <div className="loading-spinner text-white"></div>
                     ) : (
                       t.submitBtn
                     )}

@@ -150,7 +150,7 @@ function trimDegree(degStr: string | undefined): string {
 }
 
 const KundliChartComponent: FC<KundliChartProps> = ({ data, compact = false }) => {
-  if (!data || !data.houses) return null;
+  if (!data || !data.houses || !data.houseRasis || Object.keys(data.houseRasis).length === 0) return null;
   const { houses, houseRasis } = data;
 
   return (
@@ -241,16 +241,16 @@ const HouseContent: FC<HouseContentProps> = ({ houseNum, rasi, planets }) => {
       >
         <div className={containerClassName}>
           {(planets || []).map((p, i) => {
-            const color = p.symbol === 'As' ? '#9333EA' : '#991B1B';
+            const symbolColorClass = p.symbol === 'As' ? 'text-[#9333EA]' : 'text-[#991B1B]';
             return (
               <div key={i} className="flex flex-col items-center">
-                <div style={{ color }}>
+                <div className={symbolColorClass}>
                   {p.symbol}
-                  {p.isRetrograde && <span className="text-[14px] font-normal ml-0.5 select-none text-black" style={{ color: '#000000' }}>*</span>}
-                  {p.isCombust && <span className="text-[10px] font-normal ml-0.5 select-none text-black" style={{ color: '#000000' }}>^</span>}
+                  {p.isRetrograde && <span className="text-[14px] font-normal ml-0.5 select-none text-black">*</span>}
+                  {p.isCombust && <span className="text-[10px] font-normal ml-0.5 select-none text-black">^</span>}
                 </div>
                 {p.degree && (
-                  <div className="text-[8px] text-on-surface whitespace-nowrap" style={{ lineHeight: '1' }}>
+                  <div className="text-[8px] text-on-surface whitespace-nowrap leading-none">
                     {trimDegree(p.degree)}
                   </div>
                 )}

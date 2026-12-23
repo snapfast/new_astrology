@@ -333,7 +333,7 @@ const PanchangPage = () => {
                 </div>
                 <div className="flex flex-wrap gap-2 pt-0.5">
                   {selectedDateFestivals.map((fest) => (
-                    <div key={fest.id} className="bg-white border border-accent/30 px-3 py-1 rounded-xl shadow-xs">
+                    <div key={fest.id} className="bg-white border border-accent/30 px-3 py-1 rounded-xl shadow-sm">
                       <p className="text-sm font-headline text-on-surface font-bold">
                         {fest.nameEn}
                       </p>
@@ -689,7 +689,7 @@ const PanchangPage = () => {
                       setSelectedDate(targetDate);
                       window.scrollTo({ top: 300, behavior: 'smooth' });
                     }}
-                    className="p-5 rounded-3xl bg-surface/50 border border-outline/40 hover:border-accent/60 hover:bg-white transition-all text-left group flex flex-col justify-between space-y-3 shadow-xs hover:shadow-md"
+                    className="p-5 rounded-3xl bg-surface/50 border border-outline/40 hover:border-accent/60 hover:bg-white transition-all text-left group flex flex-col justify-between space-y-3 shadow-sm hover:shadow-md"
                   >
                     <div className="flex items-start justify-between gap-3 w-full">
                       <div>

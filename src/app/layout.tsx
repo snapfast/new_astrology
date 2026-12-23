@@ -41,9 +41,11 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
     apple: [
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
   },
   alternates: getAlternates(""),
@@ -98,9 +100,7 @@ export default async function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
-        {/* Speed Optimizations: Preconnect & DNS Prefetch to establish early connections */}
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+        {/* Speed Optimizations: DNS Prefetch to establish early analytics connections */}
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
 
@@ -137,8 +137,8 @@ export default async function RootLayout({
           <BackToTop />
           </SmoothScrolling>
         </LanguageProvider>
+        {process.env.NODE_ENV === 'production' && <GoogleAnalytics gaId="G-CXNZQJTRVS" nonce={nonce} />}
       </body>
-      {process.env.NODE_ENV === 'production' && <GoogleAnalytics gaId="G-CXNZQJTRVS" nonce={nonce} />}
     </html>
   );
 }

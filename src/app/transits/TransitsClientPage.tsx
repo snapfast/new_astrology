@@ -124,8 +124,24 @@ const TransitsClientPage = () => {
   const [selectedPlanet, setSelectedPlanet] = useState("all");
 
   const referenceDate = useMemo(() => {
-    const [year, month, day] = selectedDate.split('-').map(Number);
-    const [hour, minute] = selectedTime.split(':').map(Number);
+    const dateParts = selectedDate.split('-').map(Number);
+    const timeParts = selectedTime.split(':').map(Number);
+    const year = dateParts[0];
+    const month = dateParts[1];
+    const day = dateParts[2];
+    const hour = timeParts[0];
+    const minute = timeParts[1];
+    if (
+      dateParts.length !== 3 ||
+      timeParts.length !== 2 ||
+      isNaN(year) ||
+      isNaN(month) ||
+      isNaN(day) ||
+      isNaN(hour) ||
+      isNaN(minute)
+    ) {
+      return new Date();
+    }
     const localMs = Date.UTC(year, month - 1, day, hour, minute);
     return new Date(localMs - 5.5 * 60 * 60 * 1000);
   }, [selectedDate, selectedTime]);
@@ -278,7 +294,7 @@ const TransitsClientPage = () => {
         </div>
 
         {/* Legend Bar */}
-        <div data-testid="transits-legend-bar" className="flex flex-wrap items-center justify-between gap-2.5 bg-white rounded-xl py-1 px-3 text-[10px] font-body shadow-2xs border-none">
+        <div data-testid="transits-legend-bar" className="flex flex-wrap items-center justify-between gap-2.5 bg-white rounded-xl py-1 px-3 text-[10px] font-body shadow-sm border-none">
           <div className="flex items-center gap-1.5 text-on-surface font-semibold shrink-0">
             <span className="material-symbols-outlined text-[13px] text-on-surface">info</span>
             <span>Legend:</span>
@@ -404,7 +420,7 @@ const TransitsClientPage = () => {
                                   key={i}
                                   className={`text-sm font-body text-on-surface flex items-start gap-2 transition-all ${
                                     isCurrent
-                                      ? 'p-2 rounded-lg bg-accent/10 border border-accent/30 shadow-2xs font-medium'
+                                      ? 'p-2 rounded-lg bg-accent/10 border border-accent/30 shadow-sm font-medium'
                                       : 'p-1 rounded-md'
                                   }`}
                                 >
@@ -455,7 +471,7 @@ const TransitsClientPage = () => {
                                   key={i}
                                   className={`text-sm font-body text-on-surface flex items-start gap-2 transition-all ${
                                     isCurrent
-                                      ? 'p-2 rounded-lg bg-accent/10 border border-accent/30 shadow-2xs font-medium'
+                                      ? 'p-2 rounded-lg bg-accent/10 border border-accent/30 shadow-sm font-medium'
                                       : 'p-1 rounded-md'
                                   }`}
                                 >
@@ -528,7 +544,7 @@ const TransitsClientPage = () => {
                                       key={pIdx}
                                       className={`p-1.5 rounded-lg transition-all ${
                                         isActive
-                                          ? 'bg-surface border border-outline/20 shadow-2xs font-semibold'
+                                          ? 'bg-surface border border-outline/20 shadow-sm font-semibold'
                                           : 'bg-surface/50 border border-outline/20'
                                       }`}
                                     >
@@ -608,7 +624,7 @@ const TransitsClientPage = () => {
                                       key={pIdx}
                                       className={`p-1.5 rounded-lg transition-all ${
                                         isActive
-                                          ? 'bg-surface border border-outline/20 shadow-2xs font-semibold'
+                                          ? 'bg-surface border border-outline/20 shadow-sm font-semibold'
                                           : 'bg-surface/50 border border-outline/20'
                                       }`}
                                     >

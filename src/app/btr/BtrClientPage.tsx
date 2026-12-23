@@ -10,26 +10,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useLanguage } from '@/context/LanguageContext';
 import { useProfileHistory, formatDobDisplay } from '@/hooks/useProfileHistory';
-import { type Suggestion, type StoredChartData } from '@/lib/types';
-
-const SUGGESTIONS_CACHE = new Map<string, Suggestion[]>();
-
-if (typeof window !== 'undefined') {
-  try {
-    const stored = sessionStorage.getItem('NOMINATIM_CACHE');
-    if (stored) {
-      const parsed = JSON.parse(stored);
-      Object.entries(parsed).forEach(([key, value]) => {
-        SUGGESTIONS_CACHE.set(key, value as Suggestion[]);
-      });
-    }
-  } catch (error) {
-    console.error('Error loading Nominatim cache:', error);
-  }
-}
+import { type StoredChartData } from '@/lib/types';
 
 export default function BtrClientPage() {
-  const [isClient, setIsClient] = useState(false);
   const { lang } = useLanguage();
 
   // State for initial details
@@ -62,10 +45,6 @@ export default function BtrClientPage() {
   } = useProfileHistory(name);
 
   useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (suggestionRef.current && !suggestionRef.current.contains(event.target as Node)) {
         setShowSuggestions(false);
@@ -77,6 +56,7 @@ export default function BtrClientPage() {
   }, []);
 
   const onProfileSelect = (item: StoredChartData) => {
+    hasEditedPobRef.current = false;
     setName(item.name);
     if (item.dob) {
       const parts = item.dob.split('-');
@@ -111,7 +91,8 @@ export default function BtrClientPage() {
     profileLon: string,
     profileGender?: "Male" | "Female"
   ) => {
-    if (!profileName.trim() || profileName.trim().length < 2) return;
+    if (!profileName.trim() || profileName.trim().length < 2 || profileName.trim() === 'Jane Doe') return;
+    if (!profileDob || !profileDob.includes('-')) return;
     const [year, month, day] = profileDob.split('-');
     const dobFormatted = `${day}-${month}-${year}`;
     saveProfile({
@@ -124,7 +105,10 @@ export default function BtrClientPage() {
     });
   };
 
+  const hasEditedPobRef = useRef(false);
+
   useEffect(() => {
+    if (!hasEditedPobRef.current) return;
     fetchSuggestions(pob);
   }, [pob, fetchSuggestions]);
 
@@ -140,6 +124,7 @@ export default function BtrClientPage() {
     } else if (e.key === 'Enter' && activeSuggestionIndex >= 0) {
       e.preventDefault();
       const suggestion = suggestions[activeSuggestionIndex];
+      hasEditedPobRef.current = false;
       setPob(suggestion.name);
       setLat(suggestion.lat);
       setLon(suggestion.lon);
@@ -161,9 +146,12 @@ export default function BtrClientPage() {
   }, [dob, currentTob, lat, lon, gender]);
 
   const adjustTime = (secondsDelta: number) => {
+    if (!dob || !currentTob) return;
     const [year, month, day] = dob.split('-').map(Number);
     const [h, m, s] = currentTob.split(':').map(Number);
-    const date = new Date(year, month - 1, day, h || 0, m || 0, s || 0);
+    if (!year || !month || !day || isNaN(h) || isNaN(m)) return;
+    const date = new Date(year, month - 1, day, h, m, isNaN(s) ? 0 : s);
+    if (isNaN(date.getTime())) return;
     date.setSeconds(date.getSeconds() + secondsDelta);
 
     const newY = date.getFullYear();
@@ -177,8 +165,6 @@ export default function BtrClientPage() {
     setCurrentTob(`${newH}:${newM}:${newS}`);
     setTob(`${newH}:${newM}:${newS}`);
   };
-
-  if (!isClient) return null;
 
   return (
     <div className="min-h-screen bg-surface pb-16 flex flex-col">
@@ -199,7 +185,15 @@ export default function BtrClientPage() {
               <div className="relative z-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 md:gap-5">
                   {/* Name Input */}
-                  <div className="space-y-1.5 relative" ref={historyRef}>
+                  <div
+                    className="space-y-1.5 relative"
+                    ref={historyRef}
+                    onBlur={(e) => {
+                      if (e.relatedTarget && !historyRef.current?.contains(e.relatedTarget as Node)) {
+                        setShowHistory(false);
+                      }
+                    }}
+                  >
                     <label htmlFor="full-name" className={`text-[9px] md:text-[10px] font-medium text-on-surface uppercase ml-1 font-label ${lang === 'en' ? 'tracking-wider' : ''}`}>Full Name</label>
                     <div role="combobox" aria-expanded={showHistory && filteredHistory.length > 0} aria-haspopup="listbox" aria-controls="btr-history-listbox">
                       <input
@@ -306,7 +300,15 @@ export default function BtrClientPage() {
                   </div>
 
                   {/* Place Input with Autocomplete */}
-                  <div className="space-y-1.5 relative" ref={suggestionRef}>
+                  <div
+                    className="space-y-1.5 relative"
+                    ref={suggestionRef}
+                    onBlur={(e) => {
+                      if (e.relatedTarget && !suggestionRef.current?.contains(e.relatedTarget as Node)) {
+                        setShowSuggestions(false);
+                      }
+                    }}
+                  >
                     <label htmlFor="pob-input" className={`text-[9px] md:text-[10px] font-medium text-on-surface uppercase ml-1 font-label ${lang === 'en' ? 'tracking-wider' : ''}`}>Place of Birth</label>
                     <div role="combobox" aria-expanded={showSuggestions && (suggestions.length > 0 || isLoading)} aria-haspopup="listbox" aria-controls="suggestions-listbox">
                       <input
@@ -314,6 +316,7 @@ export default function BtrClientPage() {
                         name="pob"
                         value={pob}
                         onChange={(e) => {
+                          hasEditedPobRef.current = true;
                           setPob(e.target.value);
                           setShowSuggestions(true);
                           setActiveSuggestionIndex(-1);
@@ -337,6 +340,7 @@ export default function BtrClientPage() {
                                 <button
                                   type="button"
                                   onClick={() => {
+                                    hasEditedPobRef.current = false;
                                     setPob(suggestion.name);
                                     setLat(suggestion.lat);
                                     setLon(suggestion.lon);
@@ -384,7 +388,7 @@ export default function BtrClientPage() {
         </section>
 
         {/* Sticky Time Adjustment Bar */}
-        <div className="sticky top-4 z-40 max-w-4xl mx-auto flex items-center justify-center p-2">
+        <div className="sticky top-16 md:top-20 z-30 max-w-4xl mx-auto flex items-center justify-center p-2">
             <div className="flex items-center space-x-1 border border-outline/20 rounded-full p-2 bg-white/90 backdrop-blur shadow-sm">
                 <button onClick={() => adjustTime(-3600)} className="px-3 py-1.5 text-xs font-medium text-on-surface bg-surface-container-low rounded-full hover:bg-surface-container transition">-1 hour</button>
                 <button onClick={() => adjustTime(-60)} className="px-3 py-1.5 text-xs font-medium text-on-surface bg-surface-container-low rounded-full hover:bg-surface-container transition">-1 min</button>

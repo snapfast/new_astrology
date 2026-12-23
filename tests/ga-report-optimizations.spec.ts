@@ -14,12 +14,12 @@ test('Reviews page CTA section is visible and functional', async ({ page }) => {
   const ctaHeading = page.getByRole('heading', { name: /Experience the Guidance/i }).first();
   await expect(ctaHeading).toBeVisible();
 
-  // Verify Book Session button triggers the booking modal event/visibility
-  const bookBtn = page.getByRole('button', { name: /Book Personal/i }).first();
+  // Verify Book Session link navigates to booking page
+  const bookBtn = page.getByRole('link', { name: /Book Personal/i }).first();
   await expect(bookBtn).toBeVisible();
 
   // Take a full-page screenshot of the reviews CTA
-  await page.screenshot({ path: '/home/jules/verification/reviews_page_cta.png', fullPage: true });
+  await page.screenshot({ path: 'test-results/reviews_page_cta.png', fullPage: true });
 });
 
 test('Biorhythm page Explore More section is visible and contains correct cards', async ({ page }) => {
@@ -44,9 +44,9 @@ test('Biorhythm page Explore More section is visible and contains correct cards'
   await expect(pakshiCard).toBeVisible();
   await expect(pakshiCard).toHaveAttribute('href', '/panch-pakshi');
 
-  const bookCard = page.getByRole('button', { name: /Book Personal/i }).first();
+  const bookCard = page.getByRole('link', { name: /Book Personal/i }).first();
   await expect(bookCard).toBeVisible();
 
   // Take a full-page screenshot of the biorhythm tools section
-  await page.screenshot({ path: '/home/jules/verification/biorhythm_page_tools.png', fullPage: true });
+  await page.screenshot({ path: 'test-results/biorhythm_page_tools.png', fullPage: true });
 });

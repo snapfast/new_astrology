@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import NumerologyClientPage from './NumerologyClientPage';
-import { getAlternates } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import { generateWebPageSchema, getAlternates } from '@/lib/seo';
 
 const title = 'Numerology';
 const description = 'Discover your Mulank, Bhagyank, and Namank with detailed numerological analysis using Chaldean and Pythagorean systems.';
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://baliastrology.com/og-image.jpg',
+        url: 'https://baliastrology.com/og-image.png',
         width: 1200,
         height: 630,
         alt: `${title} | Bali Astrology`,
@@ -29,33 +30,20 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${title} | Bali Astrology`,
     description,
-    images: ['https://baliastrology.com/og-image.jpg'],
+    images: ['https://baliastrology.com/og-image.png'],
   },
 };
 
 export default function NumerologyPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": `${title} | Bali Astrology`,
-    "description": description,
-    "url": url,
-    "publisher": {
-      "@type": "Organization",
-      "name": "Bali Astrology",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://baliastrology.com/logo.png"
-      }
-    }
-  };
+  const jsonLd = generateWebPageSchema(
+    `${title} | Bali Astrology`,
+    description,
+    url
+  );
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <NumerologyClientPage />
     </>
   );

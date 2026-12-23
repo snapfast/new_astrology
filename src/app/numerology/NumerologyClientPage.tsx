@@ -88,14 +88,17 @@ export default function NumerologyClientPage() {
                 <label htmlFor="dob" className="block text-xs font-semibold text-on-surface/70 uppercase tracking-wider mb-2">
                   Date of Birth
                 </label>
-                <input
-                  type="date"
-                  id="dob"
-                  value={dob}
-                  onChange={(e) => setDob(e.target.value)}
-                  className="w-full bg-surface-bright border border-outline/20 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-accent focus:border-transparent transition-all outline-none"
-                  required
-                />
+                <div className="relative">
+                  <input
+                    type="date"
+                    id="dob"
+                    value={dob}
+                    onChange={(e) => setDob(e.target.value)}
+                    className="w-full bg-surface-bright border border-outline/20 rounded-xl pl-4 pr-10 py-3 text-sm focus:ring-2 focus:ring-accent focus:border-transparent transition-all outline-none"
+                    required
+                  />
+                  <span className="absolute right-3.5 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface/60 pointer-events-none text-base" aria-hidden="true">calendar_month</span>
+                </div>
               </div>
 
               <div className="md:col-span-2">

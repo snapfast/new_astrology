@@ -15,6 +15,7 @@ const JsonLd = ({ data, nonce }: JsonLdProps) => {
     <script
       type="application/ld+json"
       nonce={nonce}
+      suppressHydrationWarning
       dangerouslySetInnerHTML={{ __html: serialized }}
     />
   );

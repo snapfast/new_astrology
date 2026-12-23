@@ -15,7 +15,11 @@ const BiorhythmChartComponent: React.FC<BiorhythmChartProps> = ({ series }) => {
   const chartWidth = width - padding.left - padding.right;
   const chartHeight = height - padding.top - padding.bottom;
 
-  const getX = (index: number) => padding.left + (index / (series.length - 1)) * chartWidth;
+  const getX = (index: number) => (
+    series.length < 2
+      ? padding.left + chartWidth / 2
+      : padding.left + (index / (series.length - 1)) * chartWidth
+  );
   const getY = (value: number) => padding.top + (1 - (value + 1) / 2) * chartHeight;
 
   // Function to generate SVG path using cubic bezier curves
@@ -98,18 +102,18 @@ const BiorhythmChartComponent: React.FC<BiorhythmChartProps> = ({ series }) => {
               <text
                 key={i}
                 x={getX(i)} y={height - 15}
-                className={`text-[10px] font-label ${p.isTarget ? 'fill-on-surface font-bold' : 'fill-secondary'}`}
+                className={`text-[10px] font-label ${p.isTarget ? 'fill-on-surface font-bold' : 'fill-on-surface/70'}`}
                 textAnchor="middle"
               >
-                {p.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                {p.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}
               </text>
             );
           })}
 
           {/* Value Labels (Y-Axis) */}
-          <text x={padding.left - 10} y={getY(1)} className="fill-secondary text-[10px] font-label" textAnchor="end" dominantBaseline="middle">100%</text>
-          <text x={padding.left - 10} y={getY(0)} className="fill-secondary text-[10px] font-label" textAnchor="end" dominantBaseline="middle">50%</text>
-          <text x={padding.left - 10} y={getY(-1)} className="fill-secondary text-[10px] font-label" textAnchor="end" dominantBaseline="middle">0%</text>
+          <text x={padding.left - 10} y={getY(1)} className="fill-on-surface/70 text-[10px] font-label" textAnchor="end" dominantBaseline="middle">+100%</text>
+          <text x={padding.left - 10} y={getY(0)} className="fill-on-surface/70 text-[10px] font-label" textAnchor="end" dominantBaseline="middle">0%</text>
+          <text x={padding.left - 10} y={getY(-1)} className="fill-on-surface/70 text-[10px] font-label" textAnchor="end" dominantBaseline="middle">-100%</text>
 
           {/* Cycle Paths */}
           {BIORHYTHM_CYCLES.map(cycle => (

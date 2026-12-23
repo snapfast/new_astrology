@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   keywords: [
     "bali", "astro", "astrology", "india", "haryana", "miracle", "dharma", "remedy", "happiness",
     "Free Kundli", "Online Kundli", "Janam Kundali", "Vedic Horoscope", "Birth Chart",
-    "Free Astrology Report", "Kundali Matching", "Laguna Chart", "Navamsha Chart",
+    "Free Astrology Report", "Kundali Matching", "Lagna Chart", "Navamsha Chart",
     "Vedic Astrology Online", "Accurate Kundli", "Pandit Rahul Bali", "Astrology Chart"
   ],
   alternates: getAlternates("/free-horoscope"),

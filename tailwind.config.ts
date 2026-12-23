@@ -11,6 +11,8 @@ export default {
       colors: {
         "primary": "#FF5900",
         "on-primary": "#FFFFFF",
+        "primary-fixed": "#FFE0CC",
+        "on-primary-fixed": "#3D1400",
         "accent": "#FF9900",
         "on-accent": "#000000",
         "surface": "#FFFFFF",
@@ -18,12 +20,18 @@ export default {
         "surface-bright": "#F9F9FB",
         "surface-container-low": "#F0F1F3",
         "surface-container-lowest": "#F7F8F9",
+        "surface-container": "#F3F4F6",
         "surface-container-high": "#EBECEE",
+        "surface-container-highest": "#E5E7EB",
         "secondary": "#FF5900",
         "outline": "#E2E2E2",
         "background": "#F9F9FB",
         "error": "#DC2626",
-        "on-error": "#FFFFFF"
+        "on-error": "#FFFFFF",
+        "success": "#15803D",
+        "info": "#1D4ED8",
+        "warning": "#B45309",
+        "text-muted": "#52525B"
       },
       borderRadius: {
         "DEFAULT": "0.25rem",

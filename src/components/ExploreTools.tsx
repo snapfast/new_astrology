@@ -117,6 +117,16 @@ const ALL_CARDS = [
     paths: ['/kp-horary', '/kp-horoscope']
   },
   {
+    id: 'btr',
+    href: '/btr',
+    icon: 'schedule',
+    title: 'Birth Time Rectification',
+    desc: 'Fine-tune and verify your exact birth time using D1, D9, D24, and D60 charts.',
+    action: 'Rectify Time',
+    gaAction: 'explore_btr',
+    paths: ['/btr']
+  },
+  {
     id: 'navagraha-stotram',
     href: '/navagraha-stotram',
     icon: 'menu_book',
@@ -147,10 +157,11 @@ const ExploreTools: React.FC<ExploreToolsProps> = ({ currentPath = '', className
     for (let i = 0; i < ALL_CARDS.length; i++) {
       const card = ALL_CARDS[i];
 
-      // Skip if this card matches the current path
+      // Skip if this card matches the current path cleanly
       let matchesPath = false;
       for (let j = 0; j < card.lowerPaths.length; j++) {
-        if (normalizedPath.includes(card.lowerPaths[j])) {
+        const lp = card.lowerPaths[j];
+        if (normalizedPath === lp || normalizedPath.startsWith(`${lp}/`)) {
           matchesPath = true;
           break;
         }
@@ -165,13 +176,12 @@ const ExploreTools: React.FC<ExploreToolsProps> = ({ currentPath = '', className
     }
 
     const result: typeof ALL_CARDS = [];
-    if (bookingCard) {
-      result.push(bookingCard);
-    }
-
     const limit = bookingCard ? 3 : 4;
     for (let i = 0; i < Math.min(nonBookingCards.length, limit); i++) {
-      result.unshift(nonBookingCards[i]); // Put booking card at the end for consistent layout
+      result.push(nonBookingCards[i]);
+    }
+    if (bookingCard) {
+      result.push(bookingCard); // Put booking card at the end for consistent layout
     }
 
     return result;

@@ -17,7 +17,7 @@ test('Transits page renders all twelve planets and future transits', async ({ pa
   const planets = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu", "Uranus", "Neptune", "Pluto"];
   const transitTitles = page.locator('[data-testid="transit-card-title"]');
   for (const planet of planets) {
-    await expect(transitTitles).toContainText([planet]);
+    await expect(transitTitles.filter({ hasText: planet }).first()).toBeVisible();
   }
 
   // Ensure reference time selector is present

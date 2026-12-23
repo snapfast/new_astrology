@@ -24,7 +24,7 @@ const TRANSLATIONS = {
       { id: "D2 (Uma Shambhu)", name: "Uma Shambhu Hora Chart", hi: "उमा शंभू होरा कुंडली", translit: "Uma Shambhu Hora Kundli", usage: "An advanced divisional chart used to analyze spiritual wealth, dual energies, harmony, and divine grace." },
       { id: "D3", name: "Drekkana Chart", hi: "द्रेष्काण कुंडली", translit: "Drekkana Kundli", usage: "Analyzes siblings, courage, determination, physical drive, short journeys, and overall vitality." },
       { id: "D4", name: "Chaturthamsa Chart", hi: "चतुर्थांश कुंडली", translit: "Chaturthamsa Kundli", usage: "Focuses on landed properties, home environment, overall happiness, wealth assets, and fixed properties." },
-      { id: "D7", name: "Saptamsha Chart", hi: "सप्तमंश कुंडली", translit: "Saptamsha Kundli", usage: "Deals with progeny, children, grandchildren, their health, legacy, and your creative potential." },
+      { id: "D7", name: "Saptamsha Chart", hi: "सप्तांश कुंडली", translit: "Saptamsha Kundli", usage: "Deals with progeny, children, grandchildren, their health, legacy, and your creative potential." },
       { id: "D9", name: "Navamsha Chart", hi: "नवांश कुंडली", translit: "Navamsha Kundli", usage: "The most vital divisional chart. Reveals spouse characteristics, marital life, partnerships, inner strength of planets, and spiritual growth after marriage." },
       { id: "D10", name: "Dashamsha Chart", hi: "दशमांश कुंडली", translit: "Dashamsha Kundli", usage: "Analyzes career, professional achievements, business prospects, public status, authority, and accomplishments." },
       { id: "D12", name: "Dwadashamsa Chart", hi: "द्वादशांश कुंडली", translit: "Dwadashamsa Kundli", usage: "Unlocks parent-child relationship, ancestral heritage, lineage karma, genetic patterns, and past karmas." },
@@ -32,7 +32,7 @@ const TRANSLATIONS = {
       { id: "D20", name: "Vimshamsa Chart", hi: "विंशांश कुंडली", translit: "Vimshamsa Kundli", usage: "Examines spiritual evolution, progress in meditation, deep devotion, religious accomplishments, and divine protection." },
       { id: "D24", name: "Siddhamsa / Chaturvimshamsa", hi: "सिद्धांश कुंडली", translit: "Siddhamsa Kundli", usage: "Maps intellectual capacity, academic successes, professional learning, skill mastery, and research." },
       { id: "D27", name: "Saptavimshamsa Chart", hi: "सप्तविंशांश कुंडली", translit: "Saptavimshamsa Kundli", usage: "Measures physical strength, subconscious blockages, vulnerabilities, physical stamina, and planetary energies." },
-      { id: "D30", name: "Trimsamsa Chart", hi: "त्रिशांश कुंडली", translit: "Trimsamsa Kundli", usage: "Highlights miseries, accidents, health blockages, diseases, obstacles, and unresolved karma." },
+      { id: "D30", name: "Trimsamsa Chart", hi: "त्रिंशांश कुंडली", translit: "Trimsamsa Kundli", usage: "Highlights miseries, accidents, health blockages, diseases, obstacles, and unresolved karma." },
       { id: "D40", name: "Khavedamsa / Swavedamsa", hi: "खवेदांश कुंडली", translit: "Khavedamsa Kundli", usage: "Tracks the overall auspicious and inauspicious fruits of karma and ancestral legacy on the mother's side." },
       { id: "D45", name: "Akshavedamsa Chart", hi: "अक्षवेदांश कुंडली", translit: "Akshavedamsa Kundli", usage: "Delineates deep character traits, integrity, ethics, and ancestral legacy on the father's side." },
       { id: "D60", name: "Shashtiamsha Chart", hi: "षष्ट्यंश कुंडली", translit: "Shashtiamsha Kundli", usage: "Past-life karma verification. It is the ultra-high precision chart used to verify every single area of life and confirm planetary strength." }
@@ -57,7 +57,7 @@ const TRANSLATIONS = {
       },
       {
         q: "How can I book a personal verified consultation?",
-        a: "While automated digital charts provide an excellent starting reference, a direct consultation with Pandit Rahul Bali Ji is essential for personalized karmic remedies, precise time rectification, and life counseling. You can schedule a session via our 'Book Consultation' modals or explore options on the /about page."
+        a: "While automated digital charts provide an excellent starting reference, a direct consultation with Pandit Rahul Bali Ji is essential for personalized karmic remedies, precise time rectification, and life counseling. You can schedule a session via our Book Consultation page (/book-astrology-reading-online)."
       }
     ]
   }};

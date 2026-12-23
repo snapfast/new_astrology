@@ -12,25 +12,39 @@ const BackToTop = () => {
   const t = TRANSLATIONS.en;
   const [isVisible, setIsVisible] = useState(false);
   const isThrottled = useRef(false);
+  const hasPendingScroll = useRef(false);
+  const throttleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    const updateVisibility = () => {
+      setIsVisible(window.scrollY > 400);
+    };
+
     const handleScroll = () => {
       if (!isThrottled.current) {
-        if (window.scrollY > 400) {
-          setIsVisible(true);
-        } else {
-          setIsVisible(false);
-        }
-
+        updateVisibility();
         isThrottled.current = true;
-        setTimeout(() => {
+        hasPendingScroll.current = false;
+        throttleTimerRef.current = setTimeout(() => {
           isThrottled.current = false;
-        }, 200); // Throttle scroll checks to every 200ms
+          if (hasPendingScroll.current) {
+            hasPendingScroll.current = false;
+            updateVisibility();
+          }
+        }, 200);
+      } else {
+        hasPendingScroll.current = true;
       }
     };
 
+    updateVisibility();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (throttleTimerRef.current) {
+        clearTimeout(throttleTimerRef.current);
+      }
+    };
   }, []);
 
   const scrollToTop = () => {

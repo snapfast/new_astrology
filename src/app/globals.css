@@ -37,13 +37,9 @@
 }
 
 @layer components {
-  .glass-panel {
-  }
-
   .spiritual-star-bg {
     background: radial-gradient(circle at center, rgba(255,255,255,0.9) 0%, rgba(255,245,210,0.4) 30%, rgba(2,6,23,0.8) 70%, #020617 100%);
   }
-
 
   .animate-slow-spin {
     animation: spin 60s linear infinite;
@@ -55,11 +51,6 @@
 
   .animate-spin-60s {
     animation: spin 60s linear infinite;
-  }
-
-  @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
   }
 
   .animate-bounce-slow {
@@ -121,10 +112,41 @@
 }
 
 
-@keyframes expandToScreen {
-  0% { transform: scale(1); opacity: 0.8; }
-  50% { opacity: 1; }
-  100% { transform: scale(300); opacity: 0; }
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInFromBottom2 {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInFromBottom4 {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInFromTop2 {
+  from { opacity: 0; transform: translateY(-0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in,
+.animate-in.fade-in {
+  animation: fadeIn 0.3s ease-out both;
+}
+
+.animate-in.fade-in.slide-in-from-bottom-2 {
+  animation: slideInFromBottom2 0.25s ease-out both;
+}
+
+.animate-in.fade-in.slide-in-from-bottom-4 {
+  animation: slideInFromBottom4 0.4s ease-out both;
+}
+
+.animate-in.fade-in.slide-in-from-top-2 {
+  animation: slideInFromTop2 0.2s ease-out both;
 }
 
 @keyframes spinAndGrow {
@@ -177,40 +199,35 @@
   transform: translateY(-2px) scale(1.02);
 }
 
-/* Override text color opacities to ensure all grey font is turned to black font and has high visibility/contrast */
-.text-on-surface\/95,
-.text-on-surface\/90,
-.text-on-surface\/85,
-.text-on-surface\/80,
-.text-on-surface\/75,
-.text-on-surface\/70,
-.text-on-surface\/65,
-.text-on-surface\/60,
-.text-on-surface\/55,
-.text-on-surface\/50,
-.text-on-surface\/45,
-.text-on-surface\/40,
-.text-on-surface\/30,
-.text-on-surface\/25,
-.text-on-surface\/20,
-.text-on-surface\/15,
-.text-on-surface\/10,
-.text-secondary,
-.text-secondary\/95,
-.text-secondary\/90,
-.text-secondary\/85,
-.text-secondary\/80,
-.text-secondary\/75,
-.text-secondary\/70,
-.text-secondary\/65,
-.text-secondary\/60,
-.text-secondary\/55,
-.text-secondary\/50,
-.text-secondary\/45,
-.text-secondary\/40,
-.text-secondary\/30,
-.text-secondary\/20 {
-  color: #000000 !important;
+/* Override muted on-surface text opacities for readable high contrast without breaking secondary accents or hover states */
+:where(
+  .text-on-surface\/95,
+  .text-on-surface\/90,
+  .text-on-surface\/85,
+  .text-on-surface\/80,
+  .text-on-surface\/75,
+  .text-on-surface\/70,
+  .text-on-surface\/65,
+  .text-on-surface\/60,
+  .text-on-surface\/55,
+  .text-on-surface\/50,
+  .text-on-surface\/45,
+  .text-on-surface\/40,
+  .text-on-surface\/30,
+  .text-on-surface\/25,
+  .text-on-surface\/20,
+  .text-on-surface\/15,
+  .text-on-surface\/10
+):not(:hover) {
+  color: #000000;
+}
+
+.group:hover .group-hover\:text-primary {
+  color: #FF5900;
+}
+
+.group:hover .group-hover\:text-accent {
+  color: #FF9900;
 }
 
 /* Ensure placeholder texts look like placeholders (a legible grey) so users know they can click and edit them */
@@ -219,41 +236,6 @@ input::placeholder,
 textarea::placeholder {
   color: rgba(0, 0, 0, 0.45) !important;
   opacity: 1 !important;
-}
-
-@keyframes expandToScreen {
-  0% { transform: scale(1); opacity: 0; }
-  10% { opacity: 0.9; }
-  100% { transform: scale(300); opacity: 1; }
-}
-
-@keyframes fadeInOut {
-  0% { opacity: 0; }
-  10% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-@keyframes spinSlow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes floatParticle {
-  0%, 100% { transform: translateY(0) scale(1); opacity: 0.2; }
-  50% { transform: translateY(-20px) scale(1.5); opacity: 1; }
-}
-
-@keyframes shimmer {
-  100% { transform: translateX(100%); }
-}
-
-.btn-magical-hover {
-  transition: all 0.3s ease;
-}
-.btn-magical-hover:hover {
-  box-shadow: 0 0 30px rgba(255, 174, 66, 0.4);
-  transform: translateY(-2px) scale(1.02);
 }
 
 @keyframes premiumGlow {

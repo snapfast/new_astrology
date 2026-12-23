@@ -10,7 +10,7 @@ Bali Astrology provides free, precise Vedic (Parashari) and Krishnamurti Paddhat
 
 - [Home](https://baliastrology.com/): Overview of Vedic & KP Astrology services, daily Panchang highlights, and featured tools.
 - [About Pandit Rahul Bali Ji](https://baliastrology.com/about): Background, lineage, education, and astrological philosophy of Pandit Rahul Bali Ji.
-- [Book Online Consultation](https://baliastrology.com/book-astrology-reading-online): Schedule a 30-minute live direct birth chart reading (₹1499/- booking charge via UPI/PayPal).
+- [Book Online Consultation](https://baliastrology.com/book-astrology-reading-online): Schedule a 30-minute live direct birth chart reading (Recommended Dakshina: US$ 44 / ₹1499 via UPI/PayPal).
 - [Client Reviews](https://baliastrology.com/reviews): Authentic experiences and feedback from clients.
 - [Frequently Asked Questions](https://baliastrology.com/faq): Answers to common questions regarding horoscope generation, KP astrology, and consultations.
 
@@ -22,6 +22,7 @@ Bali Astrology provides free, precise Vedic (Parashari) and Krishnamurti Paddhat
 - [Daily Panchang](https://baliastrology.com/panchang): Real-time daily Vedic calendar including Tithi, Vara, Nakshatra, Yoga, Karana, Rahu Kalam, and Abhijit Muhurta.
 - [Planetary Hours (Hora)](https://baliastrology.com/hora): Planetary Hora calculations throughout the day for selecting auspicious timing.
 - [Planetary Transits (Gochar)](https://baliastrology.com/transits): Interactive tracker for live and future planetary transits across signs and Nakshatras.
+- [Transits per Ascendant](https://baliastrology.com/transits-per-ascendant): Rotated daily transit Kundli charts for each of the 12 Ascendants (Lagnas) when the Ascendant reaches 15 degrees.
 - [Transits Table](https://baliastrology.com/transits-table): Compact real-time summary table of current planetary positions, lords, and motion states.
 - [Panch Pakshi](https://baliastrology.com/panch-pakshi): South Indian Pancha Pakshi Shastra calculations for daily activity states based on birth Nakshatra.
 - [Biorhythm Calculator](https://baliastrology.com/biorhythm): Physical, emotional, and intellectual cycles based on birth date.

@@ -1,11 +1,24 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { SPECIALIZED_SERVICES } from '@/lib/consultations';
 import { SOCIAL_PROFILES } from '@/lib/social-data';
 import Script from 'next/script';
 
+declare global {
+  interface Window {
+    instgrm?: {
+      Embeds?: {
+        process: () => void;
+      };
+    };
+  }
+}
+
 export default function AboutClient() {
+  useEffect(() => {
+    window.instgrm?.Embeds?.process();
+  }, []);
   return (
     <div className="max-w-4xl mx-auto space-y-12 md:space-y-16">
       {/* Practitioner Bio & Mantra Block */}

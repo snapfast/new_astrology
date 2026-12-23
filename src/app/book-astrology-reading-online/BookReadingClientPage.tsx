@@ -72,7 +72,7 @@ const TRANSLATIONS = {
         "Ensure a quiet room, stable internet connection, and keep a notebook and pen ready."
       ]
     },
-    paymentDetailsTitle: "Recommended Dakshina (Cost): US$ 44 ₹1499",
+    paymentDetailsTitle: "Recommended Dakshina (Cost): US$ 44 / ₹1499",
     upiLabel: "UPI (India):",
     upiId: "rahul.bali@ybl",
     paypalLabel: "PayPal (International):",
@@ -162,7 +162,7 @@ const BookReadingClientPage: FC = () => {
         <div className="flex flex-col items-center gap-4 mt-2">
           <div className="inline-block bg-white px-4 py-2 rounded-full border border-outline/20 shadow-sm">
             <span className="text-sm md:text-base font-semibold font-headline text-on-surface">
-              Recommended Dakshina (Cost): US$ 44 ₹1499
+              Recommended Dakshina (Cost): US$ 44 / ₹1499
             </span>
           </div>
           <div className="flex flex-col items-center">

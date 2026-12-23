@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import Logo from './Logo';
 import { sendGAEvent } from '@next/third-parties/google';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 const TRANSLATIONS = {
   en: {
@@ -30,21 +31,47 @@ const TRANSLATIONS = {
 const Navbar = () => {
   const t = TRANSLATIONS.en;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isToolsOpen, setIsToolsOpen] = useState(false);
+  const toolsRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useFocusTrap(isMenuOpen);
   const pathname = usePathname();
   const router = useRouter();
 
   const handleBookNow = () => {
     sendGAEvent({ event: 'action_click', action_name: 'navbar_book_now' });
     setIsMenuOpen(false);
+    setIsToolsOpen(false);
     router.push('/book-astrology-reading-online');
   };
 
   const closeMenu = () => setIsMenuOpen(false);
 
-  // Close menu on route change
+  // Close menus on route change
   useEffect(() => {
     closeMenu();
+    setIsToolsOpen(false);
   }, [pathname]);
+
+  // Close Tools dropdown and mobile menu on Escape or outside click
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsToolsOpen(false);
+        setIsMenuOpen(false);
+      }
+    };
+    const handleClickOutside = (e: MouseEvent) => {
+      if (toolsRef.current && !toolsRef.current.contains(e.target as Node)) {
+        setIsToolsOpen(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   // Listen for custom openBookingModal event
   useEffect(() => {
@@ -125,8 +152,12 @@ const Navbar = () => {
             if (link.subLinks) {
               const isSubActive = link.subLinks.some(subLink => pathname === subLink.href);
               return (
-                <div key={link.name} className="relative group">
+                <div key={link.name} ref={toolsRef} className="relative group">
                   <button
+                    type="button"
+                    onClick={() => setIsToolsOpen(prev => !prev)}
+                    aria-expanded={isToolsOpen}
+                    aria-haspopup="true"
                     className={`flex items-center gap-1 transition-all duration-200 hover:text-on-surface active:scale-95 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm ${
                       isSubActive
                         ? 'text-on-surface font-semibold underline underline-offset-8 decoration-accent/40'
@@ -135,12 +166,17 @@ const Navbar = () => {
                   >
                     {link.name}
                   </button>
-                  <div className="absolute top-full left-0 mt-2 min-w-[13rem] w-auto max-w-xs bg-white rounded-xl shadow-lg border border-outline/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                  <div className={`absolute top-full left-0 mt-2 min-w-[13rem] w-auto max-w-xs bg-white rounded-xl shadow-lg border border-outline/20 transition-all duration-200 z-50 ${
+                    isToolsOpen
+                      ? 'opacity-100 visible'
+                      : 'opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible'
+                  }`}>
                     <div className="py-2">
                       {link.subLinks.map(subLink => (
                         <Link prefetch={true}
                           key={subLink.href}
                           href={subLink.href}
+                          onClick={() => setIsToolsOpen(false)}
                           className={`block px-4 py-2 text-sm hover:bg-surface-container-high active:bg-surface-container-high/80 active:scale-[0.98] transition-all whitespace-nowrap ${
                             pathname === subLink.href ? 'text-accent font-semibold' : 'text-on-surface'
                           }`}
@@ -198,6 +234,11 @@ const Navbar = () => {
     {isMenuOpen && (
     <div
       id="mobile-menu"
+      ref={mobileMenuRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile Navigation"
+      data-lenis-prevent
       className="fixed inset-0 bg-surface z-[100] md:hidden animate-drawer-in"
     >
       <div className="flex flex-col h-full p-6 overflow-y-auto">

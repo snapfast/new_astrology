@@ -1,6 +1,7 @@
 'use client';
 
 import { Suspense, useMemo } from 'react';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import KundliChart from '@/components/KundliChart';
 import VimshottariDasha from '@/components/VimshottariDasha';
@@ -93,6 +94,9 @@ const CompactHoroscopeContent = () => {
         <span className="material-symbols-outlined text-6xl text-accent mb-4">desktop_windows</span>
         <h2 className="text-2xl mb-4 font-headline">{t.desktopOnly}</h2>
         <p className="text-on-surface font-body mb-8 text-sm">{t.mobileMsg}</p>
+        <Link href={`/horoscope?${searchParams.toString()}`} className="btn-primary px-6 py-3 text-xs tracking-wider">
+          {t.goBackBtn}
+        </Link>
       </div>
 
       {/* Header */}
@@ -121,12 +125,12 @@ const CompactHoroscopeContent = () => {
       </header>
 
       {/* Main Content Dashboard */}
-      <main className="flex-grow overflow-hidden p-3 xl:p-4 2xl:p-6 grid grid-cols-[1.1fr_2fr_1.5fr] grid-rows-12 gap-3 xl:gap-4 2xl:gap-5 md:h-[calc(100vh-56px)] xl:md:h-[calc(100vh-70px)] md:max-h-[calc(100vh-56px)] xl:md:max-h-[calc(100vh-70px)] md:min-h-[680px]">
+      <main className="flex-grow overflow-hidden p-3 xl:p-4 2xl:p-6 grid grid-cols-[1.1fr_2fr_1.5fr] grid-rows-12 gap-3 xl:gap-4 2xl:gap-5 md:h-[calc(100vh-56px)] xl:h-[calc(100vh-70px)] md:max-h-[calc(100vh-56px)] xl:max-h-[calc(100vh-70px)] md:min-h-[680px]">
 
         {/* Left Column: Panchang & Muhurtas & Planetary Positions */}
         <div className="col-span-1 row-span-12 flex flex-col gap-3 xl:gap-4 2xl:gap-5 md:h-full md:overflow-hidden">
           {/* Panchang */}
-          <section className="flex-[2] bg-white border border-outline/20 rounded-2xl p-3.5 xl:p-4.5 shadow-sm overflow-y-auto no-scrollbar">
+          <section className="flex-[2] bg-white border border-outline/20 rounded-2xl p-3.5 xl:p-4 shadow-sm overflow-y-auto no-scrollbar">
             <h2 className={`text-xs xl:text-sm font-bold text-accent uppercase font-label mb-2.5 xl:mb-3.5 border-b border-outline/20 pb-1 xl:pb-1.5 ${lang === 'en' ? 'tracking-widest' : ''}`}>{t.panchang}</h2>
             <div className="grid grid-cols-2 gap-x-3 xl:gap-x-4 gap-y-2.5 xl:gap-y-3.5">
               {[
@@ -150,7 +154,7 @@ const CompactHoroscopeContent = () => {
           </section>
 
           {/* Muhurtas */}
-          <section className="bg-white border border-outline/20 rounded-2xl p-3.5 xl:p-4.5 shadow-sm shrink-0">
+          <section className="bg-white border border-outline/20 rounded-2xl p-3.5 xl:p-4 shadow-sm shrink-0">
             <h2 className={`text-xs xl:text-sm font-bold text-accent uppercase font-label mb-2.5 xl:mb-3.5 border-b border-outline/20 pb-1 xl:pb-1.5 ${lang === 'en' ? 'tracking-widest' : ''}`}>{t.timings}</h2>
             <div className="grid grid-cols-2 gap-x-3 xl:gap-x-4 gap-y-2.5 xl:gap-y-3.5">
               {[
@@ -169,7 +173,7 @@ const CompactHoroscopeContent = () => {
 
           {/* Planetary Table */}
           <section className="flex-[3] bg-white border border-outline/20 rounded-2xl shadow-sm overflow-hidden flex flex-col min-h-0">
-            <div className="bg-white px-3 py-1.5 xl:px-4.5 xl:py-2.5 border-b border-outline/20 flex justify-between items-center">
+            <div className="bg-white px-3 py-1.5 xl:px-4 xl:py-2.5 border-b border-outline/20 flex justify-between items-center">
               <h2 className="text-xs xl:text-sm font-bold text-on-surface uppercase font-label tracking-widest">{t.planetaryPositions}</h2>
               <div className="flex items-center gap-2 text-[9px] xl:text-[10px] text-on-surface/70 font-body">
                 <span className="flex items-center gap-0.5">

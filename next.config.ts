@@ -5,12 +5,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/consultation',
-        destination: '/services',
+        destination: '/book-astrology-reading-online',
         permanent: true,
       },
       {
         source: '/premium',
-        destination: '/services',
+        destination: '/book-astrology-reading-online',
         permanent: true,
       },
     ];
@@ -30,7 +30,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: 'X-Frame-Options',
-            value: 'SAMEORIGIN',
+            value: 'DENY',
           },
           {
             key: 'X-Content-Type-Options',

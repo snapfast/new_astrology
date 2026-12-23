@@ -163,7 +163,7 @@ const DailyPanchangComponent = ({ className = "" }: DailyPanchangProps) => {
       </div>
 
       {/* Decorative subtle background element */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] border-[0.5px] border-outline/5 rounded-full -z-0"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] border-[0.5px] border-outline/5 rounded-full z-0"></div>
     </section>
   );
 };

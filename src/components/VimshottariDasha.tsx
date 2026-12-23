@@ -55,8 +55,10 @@ const VimshottariDasha = memo(function VimshottariDasha({ mahadashas, lang = 'en
   // Performance Optimization: Pre-instantiate formatters to avoid the overhead of repeatedly calling toLocaleDateString
   const DATE_FORMATTER = useMemo(() => new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }), []);
   const DATE_TIME_FORMATTER = useMemo(() => new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }), []);
-  const now = useMemo(() => new Date(), []);
-  const nowTime = useMemo(() => now.getTime(), [now]);
+  const [nowTime, setNowTime] = useState<number | null>(null);
+  useEffect(() => {
+    setNowTime(Date.now());
+  }, []);
 
   // Pre-calculate current dasha path to avoid linear scans during render and in useEffect
   const currentPath = useMemo(() => {
@@ -68,7 +70,7 @@ const VimshottariDasha = memo(function VimshottariDasha({ mahadashas, lang = 'en
       prana: null as PranaDasha | null
     };
 
-    if (mahadashas.length === 0) return path;
+    if (nowTime === null || mahadashas.length === 0) return path;
 
     const md = findCurrentDasha(mahadashas, nowTime);
     if (md) {
@@ -100,8 +102,11 @@ const VimshottariDasha = memo(function VimshottariDasha({ mahadashas, lang = 'en
   const [selectedPrana, setSelectedPrana] = useState<PranaDasha | null>(currentPath.prana);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Sync selection if mahadashas change (e.g. new chart generation)
+  const skipNextAutoScrollRef = useRef(false);
+
+  // Sync selection if mahadashas change (e.g. new chart generation or client clock init)
   useEffect(() => {
+    skipNextAutoScrollRef.current = true;
     setSelectedMd(currentPath.md);
     setSelectedAd(currentPath.ad);
     setSelectedPd(currentPath.pd);
@@ -166,19 +171,26 @@ const VimshottariDasha = memo(function VimshottariDasha({ mahadashas, lang = 'en
   }, [selectedMd, selectedAd, selectedPd, selectedSd]);
 
   const getStatus = (start: number, end: number) => {
+    if (nowTime === null) return 'Upcoming';
     if (nowTime >= start && nowTime <= end) return 'Current';
     if (nowTime > end) return 'Past';
     return 'Upcoming';
   };
 
-  // Automatically scroll to the right when a new column is opened
-  const isInitialMount = useRef(true);
+  // Automatically scroll to the right only when drilling down into a deeper column
+  const currentDepth =
+    (selectedMd ? 1 : 0) +
+    (selectedAd ? 1 : 0) +
+    (selectedPd ? 1 : 0) +
+    (selectedSd ? 1 : 0);
+  const prevDepthRef = useRef<number>(currentDepth);
   useEffect(() => {
-    if (isInitialMount.current) {
-      isInitialMount.current = false;
+    if (skipNextAutoScrollRef.current) {
+      skipNextAutoScrollRef.current = false;
+      prevDepthRef.current = currentDepth;
       return;
     }
-    if (containerRef.current) {
+    if (currentDepth > prevDepthRef.current && containerRef.current) {
       const container = containerRef.current;
       requestAnimationFrame(() => {
         if (container) {
@@ -189,7 +201,8 @@ const VimshottariDasha = memo(function VimshottariDasha({ mahadashas, lang = 'en
         }
       });
     }
-  }, [selectedMd, selectedAd, selectedPd, selectedSd]);
+    prevDepthRef.current = currentDepth;
+  }, [currentDepth]);
 
   const handleMdClick = (item: Mahadasha | Antardasha | Pratyantardasha | SookshmaDasha | PranaDasha) => {
     const md = item as Mahadasha;
@@ -271,7 +284,7 @@ const VimshottariDasha = memo(function VimshottariDasha({ mahadashas, lang = 'en
             {title}
           </h3>
         </div>
-        <div className="flex-grow divide-y divide-outline/50 scrollbar-hide">
+        <div className="flex-grow divide-y divide-outline/50 no-scrollbar">
           {items.map((item, idx) => {
             const itemStartTime = item.start;
             const itemEndTime = item.end;
