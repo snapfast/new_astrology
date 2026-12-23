@@ -61,4 +61,34 @@ test.describe('Navagraha Stotram Page', () => {
     const footerLink = page.locator('footer a[href="/navagraha-stotram"]');
     await expect(footerLink).toBeVisible();
   });
+
+  test('should navigate stotras via dedicated Stotras navbar menu and hub page', async ({ page }) => {
+    await page.goto('/');
+
+    const stotrasBtn = page.getByRole('button', { name: 'Stotras' });
+    await expect(stotrasBtn).toBeVisible();
+    await stotrasBtn.click();
+
+    await expect(page.locator('nav a[href="/stotras"]')).toBeVisible();
+    await expect(page.locator('nav a[href="/navagraha-stotram"]')).toBeVisible();
+    await expect(page.locator('nav a[href="/ganesh-stuti"]')).toBeVisible();
+    await expect(page.locator('nav a[href="/ganesha-pancharatnam"]')).toBeVisible();
+    await expect(page.locator('nav a[href="/saraswati-stuti"]')).toBeVisible();
+    await expect(page.locator('nav a[href="/surya-ashtakam"]')).toBeVisible();
+    await expect(page.locator('nav a[href="/shiva-panchakshara-stotram"]')).toBeVisible();
+    await expect(page.locator('nav a[href="/mahalakshmi-ashtakam"]')).toBeVisible();
+
+    await page.locator('nav a[href="/stotras"]').click();
+    await expect(page).toHaveURL(/\/stotras/);
+    await expect(page.locator('h1')).toContainText('Stotras & Stutis');
+
+    await page.getByRole('button', { name: /Stutis \(2\)/i }).click();
+    await expect(page.getByRole('heading', { name: /Ganesh Stuti/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Saraswati Stuti/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Surya Ashtakam/i })).toHaveCount(0);
+
+    await page.goto('/surya-ashtakam');
+    await expect(page.locator('h1')).toContainText('Surya Ashtakam');
+    await expect(page.locator('text=आदिदेव नमस्तुभ्यं प्रसीद मम भास्कर।')).toBeVisible();
+  });
 });

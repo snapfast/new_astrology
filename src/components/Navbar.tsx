@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import Logo from './Logo';
 import { sendGAEvent } from '@next/third-parties/google';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
+import { STOTRAS } from '@/lib/stotras';
 
 const TRANSLATIONS = {
   en: {
@@ -15,6 +16,7 @@ const TRANSLATIONS = {
     panchPakshi: 'Panch Pakshi',
     biorhythm: 'Biorhythm',
     tools: 'Tools',
+    stotras: 'Stotras',
     about: 'About',
     blog: 'Blog',
     reviews: 'Reviews',
@@ -31,8 +33,8 @@ const TRANSLATIONS = {
 const Navbar = () => {
   const t = TRANSLATIONS.en;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isToolsOpen, setIsToolsOpen] = useState(false);
-  const toolsRef = useRef<HTMLDivElement>(null);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const navContainerRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useFocusTrap(isMenuOpen);
   const pathname = usePathname();
   const router = useRouter();
@@ -40,7 +42,7 @@ const Navbar = () => {
   const handleBookNow = () => {
     sendGAEvent({ event: 'action_click', action_name: 'navbar_book_now' });
     setIsMenuOpen(false);
-    setIsToolsOpen(false);
+    setOpenDropdown(null);
     router.push('/book-astrology-reading-online');
   };
 
@@ -49,20 +51,20 @@ const Navbar = () => {
   // Close menus on route change
   useEffect(() => {
     closeMenu();
-    setIsToolsOpen(false);
+    setOpenDropdown(null);
   }, [pathname]);
 
-  // Close Tools dropdown and mobile menu on Escape or outside click
+  // Close dropdown menus and mobile menu on Escape or outside click
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setIsToolsOpen(false);
+        setOpenDropdown(null);
         setIsMenuOpen(false);
       }
     };
     const handleClickOutside = (e: MouseEvent) => {
-      if (toolsRef.current && !toolsRef.current.contains(e.target as Node)) {
-        setIsToolsOpen(false);
+      if (navContainerRef.current && !navContainerRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null);
       }
     };
     document.addEventListener('keydown', handleKeyDown);
@@ -118,9 +120,15 @@ const Navbar = () => {
         { name: 'Biorhythm', href: '/biorhythm' },
         { name: 'Numerology', href: '/numerology' },
         { name: 'Birth Time Rectification (BTR)', href: '/btr' },
-        { name: 'Navagraha Stotram', href: '/navagraha-stotram' },
         { name: 'FAQ', href: '/faq' }
       ]
+    },
+    {
+      name: t.stotras,
+      subLinks: [
+        { name: 'All Stotras & Stutis', href: '/stotras' },
+        ...STOTRAS.map((item) => ({ name: item.navLabel, href: item.href })),
+      ],
     },
   ];
 
@@ -147,16 +155,17 @@ const Navbar = () => {
         </div>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8 font-medium text-sm text-on-surface font-body">
+        <div ref={navContainerRef} className="hidden md:flex items-center md:gap-5 lg:gap-8 font-medium text-sm text-on-surface font-body">
           {navLinks.filter(link => link.href !== '/').map((link) => {
             if (link.subLinks) {
               const isSubActive = link.subLinks.some(subLink => pathname === subLink.href);
+              const isDropdownOpen = openDropdown === link.name;
               return (
-                <div key={link.name} ref={toolsRef} className="relative group">
+                <div key={link.name} className="relative group">
                   <button
                     type="button"
-                    onClick={() => setIsToolsOpen(prev => !prev)}
-                    aria-expanded={isToolsOpen}
+                    onClick={() => setOpenDropdown(prev => (prev === link.name ? null : link.name))}
+                    aria-expanded={isDropdownOpen}
                     aria-haspopup="true"
                     className={`flex items-center gap-1 transition-all duration-200 hover:text-on-surface active:scale-95 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm ${
                       isSubActive
@@ -166,8 +175,8 @@ const Navbar = () => {
                   >
                     {link.name}
                   </button>
-                  <div className={`absolute top-full left-0 mt-2 min-w-[13rem] w-auto max-w-xs bg-white rounded-xl shadow-lg border border-outline/20 transition-all duration-200 z-50 ${
-                    isToolsOpen
+                  <div className={`absolute top-full left-0 mt-2 min-w-[14rem] w-auto max-w-xs bg-white rounded-xl shadow-lg border border-outline/20 transition-all duration-200 z-50 ${
+                    isDropdownOpen
                       ? 'opacity-100 visible'
                       : 'opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible'
                   }`}>
@@ -176,7 +185,7 @@ const Navbar = () => {
                         <Link prefetch={true}
                           key={subLink.href}
                           href={subLink.href}
-                          onClick={() => setIsToolsOpen(false)}
+                          onClick={() => setOpenDropdown(null)}
                           className={`block px-4 py-2 text-sm hover:bg-surface-container-high active:bg-surface-container-high/80 active:scale-[0.98] transition-all whitespace-nowrap ${
                             pathname === subLink.href ? 'text-accent font-semibold' : 'text-on-surface'
                           }`}
