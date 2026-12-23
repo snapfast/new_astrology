@@ -1,6 +1,7 @@
 'use client';
 
 import { FC, useState } from 'react';
+import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHeader from '@/components/PageHeader';
@@ -65,14 +66,45 @@ const TRANSLATIONS = {
       ]
     },
     howToBook: {
-      items: [
-        "Select your preferred date, time slot, and consultation type (Google Meet, Phone Call, or Recorded Audio) on Calendly.",
-        <span key="payment-item">Complete the recommended Dakshina (<a href="#payment-details" className="text-primary underline hover:opacity-80 transition-opacity font-medium">view payment details below</a>) via UPI or PayPal.</span>,
-        "Email your payment confirmation screenshot or transaction reference to rahulbaliastrology@gmail.com (or mention it directly in the Calendly booking form) prior to our scheduled session.",
-        "Ensure a quiet room, stable internet connection, and keep a notebook and pen ready."
+      title: "How It Works (Pay What You Feel)",
+      subtitle: "All personal consultations are purely donation-based. There is no fixed fee and no upfront payment required to reserve your session—contribute whatever amount feels right from the heart.",
+      steps: [
+        {
+          num: "1",
+          title: "Choose Your Slot on Calendly",
+          desc: "Select a convenient date, time slot, and consultation format (Google Meet, Phone Call, or Recorded Audio). No payment is needed to confirm your booking."
+        },
+        {
+          num: "2",
+          title: "Share Birth Details & Prepare",
+          desc: "Enter your birth date, time, birthplace, and primary questions in the Calendly form. For live sessions, find a quiet space with a stable internet connection and keep a notebook ready."
+        },
+        {
+          num: "3",
+          title: "Pay What You Feel (Voluntary Dakshina)",
+          desc: (
+            <>
+              Contribute any amount you feel genuinely comfortable sharing—before or after your reading—via UPI or PayPal (
+              <a href="#payment-details" className="text-primary underline hover:opacity-80 transition-opacity font-medium">
+                view donation details below
+              </a>
+              ). There is no minimum or fixed fee, and sending a screenshot is optional.
+            </>
+          )
+        }
       ]
     },
-    paymentDetailsTitle: "Recommended Dakshina (Cost): US$ 44 / ₹1499",
+    donationBadge: "Purely Donation-Based · Pay What You Feel",
+    paymentDetailsTitle: "Pay What You Feel (Voluntary Donation)",
+    paymentDetailsDesc: (
+      <>
+        Consultations are offered purely on a voluntary donation (Dakshina) basis with no fixed cost. Give whatever amount feels right to you via UPI or PayPal, or scan the QR code on our{' '}
+        <Link href="/donate" className="text-primary underline hover:opacity-80 transition-opacity font-medium">
+          Donate page
+        </Link>
+        .
+      </>
+    ),
     upiLabel: "UPI (India):",
     upiId: "rahul.bali@ybl",
     paypalLabel: "PayPal (International):",
@@ -83,6 +115,10 @@ const TRANSLATIONS = {
     faq: {
       title: "Frequently Asked Questions",
       items: [
+        {
+          q: "How much does a consultation cost?",
+          a: "Nothing fixed—consultations are purely donation-based (pay what you feel). No upfront payment or minimum contribution is required to schedule a session. You are welcome to offer any voluntary amount via UPI or PayPal before or after your reading."
+        },
         {
           q: "What if I do not have my exact birth time?",
           a: "If your birth time is approximate, Pandit Rahul Bali Ji begins the call by verifying key past milestones to validate the chart. For specific or pressing questions, horary analysis (Prashna Jyotish) can also be cast during the session."
@@ -160,9 +196,10 @@ const BookReadingClientPage: FC = () => {
         description={t.description}
       >
         <div className="flex flex-col items-center gap-4 mt-2">
-          <div className="inline-block bg-white px-4 py-2 rounded-full border border-outline/20 shadow-sm">
+          <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-outline/20 shadow-sm">
+            <span className="material-symbols-outlined text-accent text-base" aria-hidden="true">favorite</span>
             <span className="text-sm md:text-base font-semibold font-headline text-on-surface">
-              Recommended Dakshina (Cost): US$ 44 / ₹1499
+              {t.donationBadge}
             </span>
           </div>
           <div className="flex flex-col items-center">
@@ -175,8 +212,8 @@ const BookReadingClientPage: FC = () => {
             >
               {t.scheduleBtnText}
             </ScheduleButton>
-            <p className="text-xs font-body text-on-surface/60 mt-3">
-              Instant calendar confirmation with automatic time zone adjustment worldwide
+            <p className="text-xs font-body text-on-surface/70 mt-3">
+              No fixed fee or upfront payment required • Instant calendar confirmation worldwide
             </p>
           </div>
         </div>
@@ -184,13 +221,34 @@ const BookReadingClientPage: FC = () => {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 md:py-16 space-y-8 md:space-y-10">
 
-        {/* How to Schedule & Prepare */}
-        <section id="how-to-book" className="bg-white border border-outline/20 rounded-3xl p-6 md:p-8 shadow-sm space-y-2">
-          {t.howToBook.items.map((item, idx) => (
-            <p key={idx} className="text-sm md:text-base font-body text-on-surface/90 leading-relaxed">
-              {item}
+        {/* How It Works & Donation-Based Instructions */}
+        <section id="how-to-book" className="bg-white border border-outline/20 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+          <div className="space-y-2">
+            <h2 className="text-2xl md:text-3xl font-normal font-headline text-on-surface">
+              {t.howToBook.title}
+            </h2>
+            <p className="text-sm md:text-base font-body text-on-surface/80 leading-relaxed">
+              {t.howToBook.subtitle}
             </p>
-          ))}
+          </div>
+
+          <ol className="space-y-3">
+            {t.howToBook.steps.map((step) => (
+              <li key={step.num} className="flex items-start gap-4 p-4 bg-white rounded-2xl border border-outline/20">
+                <span className="w-7 h-7 rounded-full bg-white border border-outline/20 flex items-center justify-center font-headline text-xs text-secondary font-semibold shrink-0 mt-0.5">
+                  {step.num}
+                </span>
+                <div className="space-y-0.5">
+                  <span className="text-sm md:text-base font-medium font-headline text-on-surface block">
+                    {step.title}
+                  </span>
+                  <p className="text-xs md:text-sm font-body text-on-surface/80 leading-relaxed">
+                    {step.desc}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* What to Expect Section */}
@@ -255,11 +313,16 @@ const BookReadingClientPage: FC = () => {
           </ul>
         </section>
 
-        {/* Payment Details Card */}
+        {/* Voluntary Donation Details Card */}
         <section id="payment-details" className="scroll-mt-24 bg-white border border-outline/20 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
-          <h2 className="text-2xl md:text-3xl font-normal font-headline text-on-surface">
-            {t.paymentDetailsTitle}
-          </h2>
+          <div className="space-y-2">
+            <h2 className="text-2xl md:text-3xl font-normal font-headline text-on-surface">
+              {t.paymentDetailsTitle}
+            </h2>
+            <p className="text-sm md:text-base font-body text-on-surface/80 leading-relaxed">
+              {t.paymentDetailsDesc}
+            </p>
+          </div>
 
           <div className="space-y-4">
             <CopyableField

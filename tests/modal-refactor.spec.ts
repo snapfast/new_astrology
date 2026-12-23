@@ -8,12 +8,17 @@ test('BookConsultationModal text reduction and booking page enhancements', async
   await expect(page.getByText('30 Minutes Consultation')).toBeVisible();
   await expect(page.getByText('Schedule Reading on Calendly').first()).toBeVisible();
 
-  // Verify updated scheduling guidance sequence
-  await expect(page.getByText('Select your preferred date, time slot, and consultation type')).toBeVisible();
-  await expect(page.getByText('Complete the recommended Dakshina')).toBeVisible();
+  // Verify donation-based & pay-what-you-feel booking instructions
+  await expect(page.getByText('Purely Donation-Based · Pay What You Feel')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'How It Works (Pay What You Feel)' })).toBeVisible();
+  await expect(page.getByText('Choose Your Slot on Calendly')).toBeVisible();
+  await expect(page.getByText('Pay What You Feel (Voluntary Dakshina)')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Pay What You Feel (Voluntary Donation)' })).toBeVisible();
+  await expect(page.getByText(/US\$\s*44|₹1499|Recommended Dakshina/i)).toHaveCount(0);
 
   // Verify newly added Frequently Asked Questions
   await expect(page.getByRole('heading', { name: 'Frequently Asked Questions' })).toBeVisible();
+  await expect(page.getByText('How much does a consultation cost?')).toBeVisible();
   await expect(page.getByText('What if I do not have my exact birth time?')).toBeVisible();
   await expect(page.getByText('Is my consultation private and confidential?')).toBeVisible();
   await expect(page.getByText('Can I ask about specific life areas or family members?')).toBeVisible();

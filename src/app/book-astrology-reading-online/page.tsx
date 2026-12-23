@@ -5,7 +5,7 @@ import BookReadingClientPage from './BookReadingClientPage';
 
 export const metadata: Metadata = {
   title: "Booking",
-  description: "Get clear, personalized astrological readings based on your birth chart with focused insights on career, relationships, finances, or full chart analysis.",
+  description: "Book a purely donation-based (pay what you feel) Vedic astrology consultation online with no fixed fee or upfront payment required.",
   keywords: [
     "book astrology reading", "online astrology consultation", "vedic astrology reading",
     "birth chart analysis", "kundli reading", "personalized horoscope", "bali astrology"
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: getAlternates("/book-astrology-reading-online"),
   openGraph: {
     title: "Booking | Bali Astrology",
-    description: "Get clear, personalized astrological readings based on your birth chart with focused insights on career, relationships, finances, or full chart analysis.",
+    description: "Book a purely donation-based (pay what you feel) Vedic astrology consultation online with no fixed fee or upfront payment required.",
     url: "https://baliastrology.com/book-astrology-reading-online",
     siteName: "Bali Astrology",
     images: [
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Booking | Bali Astrology",
-    description: "Get clear, personalized astrological readings based on your birth chart.",
+    description: "Book a purely donation-based (pay what you feel) Vedic astrology consultation online.",
     images: ["/og-image.png"],
   },
 };
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 export default function BookAstrologyReadingPage() {
   const schema = generateWebPageSchema(
     "Booking",
-    "Get clear, personalized astrological readings based on your birth chart with focused insights.",
+    "Book a purely donation-based (pay what you feel) Vedic astrology consultation online with no fixed fee or upfront payment required.",
     "https://baliastrology.com/book-astrology-reading-online"
   );
 

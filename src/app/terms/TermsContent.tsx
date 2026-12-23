@@ -30,7 +30,7 @@ const TRANSLATIONS = {
     para4: "Appointments and financial contributions are governed by clear, centralized rules:",
     list3: [
       { title: "Duration:", text: " Live personal consultations are 30 minutes in duration, conducted via secure video sessions (Google Meet)." },
-      { title: "Suggested Contributions:", text: " Astrological services operate on a voluntary donation model. No upfront payment is required. The suggested donation amounts are clearly outlined in Indian Rupees (INR)." },
+      { title: "Voluntary Contributions (Pay What You Feel):", text: " Personal consultations and astrological services operate purely on a voluntary donation model. No upfront payment or fixed fee is required—you may contribute whatever amount feels right." },
       { title: "Booking Protocol:", text: " Bookings are handled via Calendly. No phone number or upfront payment is needed to schedule." }
     ],
     heading5: "5. Intellectual Property",
