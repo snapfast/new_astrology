@@ -34,7 +34,7 @@ const Footer = () => {
     <footer className="w-full pt-16 pb-12 bg-background border-t border-outline/20 font-body print:hidden">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 px-8">
         <div className="col-span-1 lg:col-span-1">
-          <Link prefetch={true} href="/" className="mb-8 block">
+          <Link href="/" className="mb-8 block">
             <Logo />
           </Link>
           <p className="text-on-surface text-sm leading-relaxed mb-10 max-w-xs font-normal">
@@ -44,15 +44,15 @@ const Footer = () => {
         <div>
           <h6 className="text-on-surface mb-8 font-semibold uppercase font-label text-[10px] tracking-widest">{t.services}</h6>
           <ul className="space-y-3.5 text-sm">
-            <li><Link prefetch={true} href="/panchang" className="text-accent font-medium text-left">{t.dailyPanchang}</Link></li>
-            <li><Link prefetch={true} href="/hora" className="text-on-surface font-normal text-left">{t.hora}</Link></li>
-            <li><Link prefetch={true} href="/transits" className="text-on-surface font-normal text-left">{t.transits}</Link></li>
-            <li><Link prefetch={true} href="/panch-pakshi" className="text-on-surface font-normal text-left">{t.panchPakshi}</Link></li>
-            <li><Link prefetch={true} href="/free-horoscope" className="text-on-surface font-normal text-left">{t.freeKundli}</Link></li>
-            <li><Link prefetch={true} href="/kp-horary" className="text-on-surface font-normal text-left">{t.kpPrashna}</Link></li>
-            <li><Link prefetch={true} href="/numerology" className="text-on-surface font-normal text-left">{t.numerology}</Link></li>
-            <li><Link prefetch={true} href="/stotras" className="text-on-surface font-normal text-left">Stotras &amp; Stutis</Link></li>
-            <li><Link prefetch={true} href="/navagraha-stotram" className="text-on-surface font-normal text-left">Navagraha Stotram</Link></li>
+            <li><Link href="/panchang" className="text-accent font-medium text-left">{t.dailyPanchang}</Link></li>
+            <li><Link href="/hora" className="text-on-surface font-normal text-left">{t.hora}</Link></li>
+            <li><Link href="/transits" className="text-on-surface font-normal text-left">{t.transits}</Link></li>
+            <li><Link href="/panch-pakshi" className="text-on-surface font-normal text-left">{t.panchPakshi}</Link></li>
+            <li><Link href="/free-horoscope" className="text-on-surface font-normal text-left">{t.freeKundli}</Link></li>
+            <li><Link href="/kp-horary" className="text-on-surface font-normal text-left">{t.kpPrashna}</Link></li>
+            <li><Link href="/numerology" className="text-on-surface font-normal text-left">{t.numerology}</Link></li>
+            <li><Link href="/stotras" className="text-on-surface font-normal text-left">Stotras &amp; Stutis</Link></li>
+            <li><Link href="/navagraha-stotram" className="text-on-surface font-normal text-left">Navagraha Stotram</Link></li>
           </ul>
         </div>
         <div>
@@ -66,10 +66,9 @@ const Footer = () => {
         <div>
           <h6 className="text-on-surface mb-8 font-semibold uppercase font-label text-[10px] tracking-widest">{t.company}</h6>
           <ul className="space-y-3.5 text-sm">
-            <li><Link prefetch={true} className="text-on-surface font-normal" href="/about">{t.aboutUs}</Link></li>
+            <li><Link className="text-on-surface font-normal" href="/about">{t.aboutUs}</Link></li>
             <li>
               <Link
-                prefetch={true}
                 href="/book-astrology-reading-online"
                 onClick={() => sendGAEvent({ event: 'action_click', action_name: 'footer_service_consultation' })}
                 className="text-on-surface font-normal text-left"
@@ -77,18 +76,18 @@ const Footer = () => {
                 {t.consultation}
               </Link>
             </li>
-            <li><Link prefetch={true} className="text-on-surface font-normal" href="/reviews">{t.reviews}</Link></li>
-            <li><Link prefetch={true} className="text-on-surface font-normal" href="/faq">{t.faq}</Link></li>
-            <li><Link prefetch={true} className="text-on-surface font-normal" href="/donate">{t.donate}</Link></li>
+            <li><Link className="text-on-surface font-normal" href="/reviews">{t.reviews}</Link></li>
+            <li><Link className="text-on-surface font-normal" href="/faq">{t.faq}</Link></li>
+            <li><Link className="text-on-surface font-normal" href="/donate">{t.donate}</Link></li>
             <li><a onClick={() => sendGAEvent({ event: 'action_click', action_name: 'footer_company_feedback' })} className="text-on-surface font-normal" href="https://forms.gle/i2qXvXi84FvpH26N6" target="_blank" rel="noopener noreferrer">{t.feedback}</a></li>
           </ul>
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-8 mt-16 pt-10 border-t border-outline/20 flex flex-col md:flex-row justify-between items-center gap-6 uppercase font-medium text-on-surface font-label transition-all text-[10px] tracking-widest">
-        <Link prefetch={true} href="/" className="text-center md:text-left">{t.rights}</Link>
+        <Link href="/" className="text-center md:text-left">{t.rights}</Link>
         <div className="flex gap-10">
-          <Link prefetch={true} href="/privacy">{t.privacy}</Link>
-          <Link prefetch={true} href="/terms">{t.terms}</Link>
+          <Link href="/privacy">{t.privacy}</Link>
+          <Link href="/terms">{t.terms}</Link>
         </div>
       </div>
     </footer>

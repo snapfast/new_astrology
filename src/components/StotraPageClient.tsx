@@ -7,7 +7,7 @@ import Footer from '@/components/Footer';
 import PageHeader from '@/components/PageHeader';
 import ExploreTools from '@/components/ExploreTools';
 import StotraSubNav from '@/components/StotraSubNav';
-import { STOTRAS_BY_SLUG, StotraDocument, StotraVerse } from '@/lib/stotras';
+import { getGroupedStotras, STOTRAS_BY_SLUG, StotraDocument, StotraVerse } from '@/lib/stotras';
 
 interface StotraVerseCardProps {
   idAttr: string;
@@ -80,6 +80,10 @@ interface StotraPageClientProps {
 
 const StotraPageClient: React.FC<StotraPageClientProps> = ({ slug }) => {
   const stotra = STOTRAS_BY_SLUG[slug];
+  const { all } = getGroupedStotras();
+  const currentIdx = all.findIndex((item) => item.slug === slug);
+  const prevStotra = currentIdx > 0 ? all[currentIdx - 1] : null;
+  const nextStotra = currentIdx >= 0 && currentIdx < all.length - 1 ? all[currentIdx + 1] : null;
 
   return (
     <main className="min-h-screen bg-background">
@@ -167,6 +171,48 @@ const StotraPageClient: React.FC<StotraPageClientProps> = ({ slug }) => {
         </div>
       </section>
 
+      {/* Sequential Hymn Navigation */}
+      <nav
+        aria-label="Hymn pagination"
+        className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-6"
+      >
+        <div className="bg-white border border-outline/20 rounded-2xl p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          {prevStotra ? (
+            <Link
+              href={prevStotra.href}
+              prefetch={true}
+              className="btn-secondary inline-flex items-center gap-1.5 px-4 py-1.5 text-xs"
+            >
+              <span aria-hidden="true">&larr;</span>
+              <span>{prevStotra.navLabel}</span>
+            </Link>
+          ) : (
+            <span className="hidden sm:inline-block" />
+          )}
+
+          <Link
+            href="/stotras"
+            prefetch={true}
+            className="text-xs font-label text-on-surface/75 hover:text-primary transition-colors underline underline-offset-4"
+          >
+            All Stotras &amp; Stutis ({all.length})
+          </Link>
+
+          {nextStotra ? (
+            <Link
+              href={nextStotra.href}
+              prefetch={true}
+              className="btn-secondary inline-flex items-center gap-1.5 px-4 py-1.5 text-xs"
+            >
+              <span>{nextStotra.navLabel}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+          ) : (
+            <span className="hidden sm:inline-block" />
+          )}
+        </div>
+      </nav>
+
       {/* Sacred Mantra & Links */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
         <div className="bg-white border border-outline/20 rounded-2xl p-5 md:p-6 shadow-sm text-center">
@@ -174,16 +220,13 @@ const StotraPageClient: React.FC<StotraPageClientProps> = ({ slug }) => {
             ॥ ॐ नमो भगवते वासुदेवाय नमः ॥
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
-            <Link prefetch={true} href="/stotras" className="btn-secondary px-5 py-2 text-xs">
-              All Stotras &amp; Stutis
-            </Link>
-            <Link prefetch={true} href="/panchang" className="btn-secondary px-5 py-2 text-xs">
+            <Link href="/panchang" className="btn-secondary px-5 py-2 text-xs">
               Check Today&apos;s Panchang
             </Link>
-            <Link prefetch={true} href="/free-horoscope" className="btn-secondary px-5 py-2 text-xs">
+            <Link href="/free-horoscope" className="btn-secondary px-5 py-2 text-xs">
               Generate Free Kundli
             </Link>
-            <Link prefetch={true} href="/book-astrology-reading-online" className="btn-primary px-5 py-2 text-xs">
+            <Link href="/book-astrology-reading-online" className="btn-primary px-5 py-2 text-xs">
               Book Consultation
             </Link>
           </div>

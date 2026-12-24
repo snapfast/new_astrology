@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, FormEvent, KeyboardEvent } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import { sendGAEvent } from '@next/third-parties/google';
+import { dispatchNavigationStart } from './NavigationProgress';
 import { useNominatim } from '@/hooks/useNominatim';
 import { useProfileHistory, formatDobDisplay } from '@/hooks/useProfileHistory';
 import { type StoredChartData } from '@/lib/types';
@@ -217,7 +218,9 @@ const ChartGeneration = ({ className = "", initialValues, isUpdate = false, onCl
       lon: coords?.lon || '',
     });
 
-    router.push(`/horoscope?${params.toString()}`);
+    const targetUrl = `/horoscope?${params.toString()}`;
+    dispatchNavigationStart(targetUrl);
+    router.push(targetUrl);
 
     if (onClose) {
       onClose();

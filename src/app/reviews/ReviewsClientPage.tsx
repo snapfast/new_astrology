@@ -117,7 +117,6 @@ export default function ReviewsClientPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                prefetch={true}
                 href="/book-astrology-reading-online"
                 onClick={() => {
                   sendGAEvent({ event: 'action_click', action_name: 'reviews_page_book_now' });

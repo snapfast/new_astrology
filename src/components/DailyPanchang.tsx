@@ -80,7 +80,7 @@ const DailyPanchangComponent = ({ className = "" }: DailyPanchangProps) => {
                   </div>
                 </div>
               </div>
-              <Link prefetch={true}
+              <Link
                 href="/panchang"
                 className="btn-primary group/btn inline-flex items-center gap-2 px-8 py-4 text-[10px] md:text-xs tracking-[0.1em] shadow-lg hover:shadow-xl"
               >

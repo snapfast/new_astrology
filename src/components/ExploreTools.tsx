@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { sendGAEvent } from '@next/third-parties/google';
 
 const ALL_CARDS = [
@@ -147,6 +148,14 @@ interface ExploreToolsProps {
 }
 
 const ExploreTools: React.FC<ExploreToolsProps> = ({ currentPath = '', className = '' }) => {
+  const pathname = usePathname();
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+
+  useEffect(() => {
+    setPendingHref(null);
+  }, [pathname]);
+
   const filteredCards = useMemo(() => {
     const normalizedPath = currentPath.toLowerCase().trim();
 
@@ -205,29 +214,48 @@ const ExploreTools: React.FC<ExploreToolsProps> = ({ currentPath = '', className
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
-          {filteredCards.map((card) => (
-            <Link prefetch={true}
-              key={card.id}
-              href={card.href || ''}
-              onClick={() => handleCardClick(card.gaAction)}
-              className="bg-white border border-outline/20 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 active:scale-95 duration-200"
-            >
-              <div>
-                <span className="material-symbols-outlined text-accent text-3xl mb-3 block" aria-hidden="true">
-                  {card.icon}
+          {filteredCards.map((card) => {
+            const isPending = pendingHref === card.href;
+            return (
+              <Link
+                key={card.id}
+                href={card.href || ''}
+                prefetch={hoveredHref === card.href ? true : undefined}
+                onMouseEnter={() => setHoveredHref(card.href)}
+                onFocus={() => setHoveredHref(card.href)}
+                onTouchStart={() => setHoveredHref(card.href)}
+                onClick={() => {
+                  setPendingHref(card.href);
+                  handleCardClick(card.gaAction);
+                }}
+                className={`bg-white border rounded-2xl p-5 shadow-sm hover:shadow-md transition-all group flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 active:scale-95 duration-200 ${
+                  isPending ? 'border-primary ring-1 ring-primary/30 opacity-85' : 'border-outline/20'
+                }`}
+              >
+                <div>
+                  <span className="material-symbols-outlined text-accent text-3xl mb-3 block" aria-hidden="true">
+                    {card.icon}
+                  </span>
+                  <h4 className="text-sm font-headline text-on-surface mb-1">
+                    {card.title}
+                  </h4>
+                  <p className="text-[11px] text-on-surface/70 leading-relaxed font-body">
+                    {card.desc}
+                  </p>
+                </div>
+                <span className="text-[10px] uppercase font-label font-bold text-accent tracking-widest mt-4 flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                  {isPending ? (
+                    <>
+                      <span className="inline-block w-3 h-3 rounded-full border-2 border-accent border-t-transparent animate-spin" aria-hidden="true" />
+                      <span>Opening...</span>
+                    </>
+                  ) : (
+                    <span>{card.action} &rarr;</span>
+                  )}
                 </span>
-                <h4 className="text-sm font-headline text-on-surface mb-1">
-                  {card.title}
-                </h4>
-                <p className="text-[11px] text-on-surface/70 leading-relaxed font-body">
-                  {card.desc}
-                </p>
-              </div>
-              <span className="text-[10px] uppercase font-label font-bold text-accent tracking-widest mt-4 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                {card.action} &rarr;
-              </span>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

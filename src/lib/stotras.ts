@@ -1043,6 +1043,31 @@ export const STOTRAS: StotraDocument[] = [
   },
 ];
 
+const HYMN_DISPLAY_ORDER: Record<StotraDocument['slug'], number> = {
+  'navagraha-stotram': 1,
+  'surya-ashtakam': 2,
+  'ganesha-pancharatnam': 3,
+  'shiva-panchakshara-stotram': 4,
+  'mahalakshmi-ashtakam': 5,
+  'ganesh-stuti': 6,
+  'saraswati-stuti': 7,
+};
+
+export function getGroupedStotras(): {
+  stotrams: StotraDocument[];
+  stutis: StotraDocument[];
+  all: StotraDocument[];
+} {
+  const ordered = [...STOTRAS].sort(
+    (a, b) => (HYMN_DISPLAY_ORDER[a.slug] ?? 99) - (HYMN_DISPLAY_ORDER[b.slug] ?? 99)
+  );
+  return {
+    stotrams: ordered.filter((item) => item.kind === 'Stotram'),
+    stutis: ordered.filter((item) => item.kind === 'Stuti'),
+    all: ordered,
+  };
+}
+
 export const STOTRAS_BY_SLUG: Record<StotraDocument['slug'], StotraDocument> = STOTRAS.reduce(
   (acc, item) => {
     acc[item.slug] = item;

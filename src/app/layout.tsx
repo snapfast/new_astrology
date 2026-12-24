@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import localFont from "next/font/local";
 import { GoogleAnalytics } from '@next/third-parties/google'
 import JsonLd from "@/components/JsonLd";
 import BackToTop from "@/components/BackToTop";
-import SmoothScrolling from "@/components/SmoothScrolling";
+import NavigationProgress from "@/components/NavigationProgress";
 import { headers } from "next/headers";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { getAlternates } from "@/lib/seo";
@@ -117,7 +118,9 @@ export default async function RootLayout({
         className={`${akshar.variable} ${sen.variable} bg-surface text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed antialiased`}
       >
         <LanguageProvider>
-          <SmoothScrolling>
+          <Suspense fallback={null}>
+            <NavigationProgress />
+          </Suspense>
           <JsonLd
             nonce={nonce}
             data={{
@@ -143,7 +146,6 @@ export default async function RootLayout({
           />
           {children}
           <BackToTop />
-          </SmoothScrolling>
         </LanguageProvider>
         {process.env.NODE_ENV === 'production' && <GoogleAnalytics gaId="G-CXNZQJTRVS" nonce={nonce} />}
       </body>

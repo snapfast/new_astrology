@@ -110,14 +110,9 @@ const HoroscopeContent = () => {
   const { lang } = useLanguage();
   const [showCopied, setShowCopied] = useState(false);
 
-  const goToCompact = () => {
-    sendGAEvent({ event: "action_click", action_name: "horoscope_go_compact" });
-    const params = new URLSearchParams(searchParams.toString());
-    window.location.href = `/horoscope/compact?${params.toString()}`;
-  };
-
   const t = TRANSLATIONS.en;
   const searchParams = useSearchParams();
+  const compactHref = `/horoscope/compact?${searchParams.toString()}`;
 
   const name = sanitize(searchParams.get("name"), 100) || "Guest";
   const dob = sanitizeDate(searchParams.get("dob")) || "";
@@ -190,8 +185,9 @@ const HoroscopeContent = () => {
             </div>
           )}
 
-          <button
-            onClick={goToCompact}
+          <Link
+            href={compactHref}
+            onClick={() => sendGAEvent({ event: "action_click", action_name: "horoscope_go_compact" })}
             className={`btn-secondary h-8 px-3 text-[10px] md:text-xs font-label flex items-center justify-center gap-1.5 ${lang === "en" ? "tracking-widest" : ""}`}
             title="Switch to High-Density Compact Dashboard"
           >
@@ -202,7 +198,7 @@ const HoroscopeContent = () => {
               dashboard
             </span>
             <span>{t.compactView}</span>
-          </button>
+          </Link>
 
           <Link
             href="/kp-horary"

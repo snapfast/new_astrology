@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect, startTransition } from 'react';
+import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHeader from '@/components/PageHeader';
@@ -116,27 +117,44 @@ const PanchangPage = () => {
     setCurrentYear(selectedDate.getUTCFullYear());
   }, [selectedDate]);
 
-  // Precalculate festivals list for current month
-  const monthlyFestivalsList = useMemo(() => {
-    const list: Array<{ dateKey: string; day: number; month: number; year: number; festival: Festival }> = [];
-    const totalDays = new Date(Date.UTC(currentYear, currentMonth + 1, 0)).getUTCDate();
+  const [monthlyFestivalsList, setMonthlyFestivalsList] = useState<
+    Array<{ dateKey: string; day: number; month: number; year: number; festival: Festival }>
+  >([]);
 
-    for (let d = 1; d <= totalDays; d++) {
-      const dateKey = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-      const data = generateAstrologyData(dateKey, "12:00", "28.6139", "77.2090");
-      const fList = getFestivalsForDate(dateKey, data.panchang);
+  // Defer month-wide astronomical scan until after initial page render so navigation stays responsive.
+  useEffect(() => {
+    let cancelled = false;
+    const timerId = setTimeout(() => {
+      const list: Array<{ dateKey: string; day: number; month: number; year: number; festival: Festival }> = [];
+      const totalDays = new Date(Date.UTC(currentYear, currentMonth + 1, 0)).getUTCDate();
 
-      for (const f of fList) {
-        list.push({
-          dateKey,
-          day: d,
-          month: currentMonth,
-          year: currentYear,
-          festival: f
+      for (let d = 1; d <= totalDays; d++) {
+        const dateKey = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const data = generateAstrologyData(dateKey, "12:00", "28.6139", "77.2090");
+        const fList = getFestivalsForDate(dateKey, data.panchang);
+
+        for (const f of fList) {
+          list.push({
+            dateKey,
+            day: d,
+            month: currentMonth,
+            year: currentYear,
+            festival: f
+          });
+        }
+      }
+
+      if (!cancelled) {
+        startTransition(() => {
+          setMonthlyFestivalsList(list);
         });
       }
-    }
-    return list;
+    }, 0);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timerId);
+    };
   }, [currentMonth, currentYear]);
 
   const handleCopyText = () => {
@@ -773,18 +791,18 @@ const PanchangPage = () => {
               {t.ctaDesc}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
+              <Link
                 href="/free-horoscope"
                 className="px-8 py-4 bg-accent text-white rounded-full font-medium text-[10px] md:text-xs font-label tracking-[0.1em]"
               >
                 Generate Free Kundli
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/book-astrology-reading-online"
                 className="btn-primary px-8 py-4 text-[10px] md:text-xs tracking-[0.1em]"
               >
                 Book Consultation
-              </a>
+              </Link>
             </div>
           </div>
         </div>

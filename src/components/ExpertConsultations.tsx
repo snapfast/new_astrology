@@ -69,7 +69,6 @@ const ExpertConsultationsComponent = ({ showTitle = true }: ExpertConsultationsP
         {/* Call to Action */}
         <div className="mt-20 text-center">
           <Link
-            prefetch={true}
             href="/book-astrology-reading-online"
             onClick={() => {
               sendGAEvent({ event: 'action_click', action_name: 'expert_consultations_book_now' });

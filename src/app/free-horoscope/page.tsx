@@ -1,4 +1,5 @@
 import React, { Suspense } from 'react';
+import Link from 'next/link';
 import { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -156,12 +157,12 @@ export default function FreeHoroscopePage() {
             <p className="text-sm md:text-base text-on-surface font-body mb-10 leading-relaxed">
               While a digital chart is a valuable tool, a <strong>Verified Personal Consultation</strong> with Pandit Rahul Bali Ji offers the depth and nuance needed for life-altering decisions.
             </p>
-            <a
+            <Link
               href="/book-astrology-reading-online"
               className="inline-block px-10 py-4 bg-primary text-white rounded-full font-medium text-[10px] md:text-xs tracking-[0.1em] uppercase font-label"
             >
               Book Professional Reading
-            </a>
+            </Link>
           </div>
         </div>
       </section>

@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import Logo from './Logo';
 import { sendGAEvent } from '@next/third-parties/google';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
-import { STOTRAS } from '@/lib/stotras';
+import { getGroupedStotras } from '@/lib/stotras';
 
 const TRANSLATIONS = {
   en: {
@@ -34,16 +34,28 @@ const Navbar = () => {
   const t = TRANSLATIONS.en;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
   const navContainerRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useFocusTrap(isMenuOpen);
   const pathname = usePathname();
   const router = useRouter();
 
-  const handleBookNow = () => {
+  const handleBookNowClick = () => {
     sendGAEvent({ event: 'action_click', action_name: 'navbar_book_now' });
+    if (pathname !== '/book-astrology-reading-online') {
+      setPendingHref('/book-astrology-reading-online');
+    }
     setIsMenuOpen(false);
     setOpenDropdown(null);
-    router.push('/book-astrology-reading-online');
+  };
+
+  const handleLinkClick = (href?: string) => {
+    if (href && pathname !== href) {
+      setPendingHref(href);
+    }
+    setIsMenuOpen(false);
+    setOpenDropdown(null);
   };
 
   const closeMenu = () => setIsMenuOpen(false);
@@ -52,6 +64,7 @@ const Navbar = () => {
   useEffect(() => {
     closeMenu();
     setOpenDropdown(null);
+    setPendingHref(null);
   }, [pathname]);
 
   // Close dropdown menus and mobile menu on Escape or outside click
@@ -94,12 +107,21 @@ const Navbar = () => {
     }
   }, [isMenuOpen]);
 
+  type NavSubLink = {
+    name: string;
+    href: string;
+    highlight?: boolean;
+    sectionLabel?: string;
+  };
+
   type NavLink = {
     name: string;
     href?: string;
     highlight?: boolean;
-    subLinks?: { name: string; href: string; highlight?: boolean }[];
+    subLinks?: NavSubLink[];
   };
+
+  const { stotrams, stutis } = getGroupedStotras();
 
   const navLinks: NavLink[] = [
     { name: t.home, href: '/' },
@@ -127,7 +149,16 @@ const Navbar = () => {
       name: t.stotras,
       subLinks: [
         { name: 'All Stotras & Stutis', href: '/stotras' },
-        ...STOTRAS.map((item) => ({ name: item.navLabel, href: item.href })),
+        ...stotrams.map((item, idx) => ({
+          name: item.navLabel,
+          href: item.href,
+          sectionLabel: idx === 0 ? 'Stotras' : undefined,
+        })),
+        ...stutis.map((item, idx) => ({
+          name: item.navLabel,
+          href: item.href,
+          sectionLabel: idx === 0 ? 'Stutis' : undefined,
+        })),
       ],
     },
   ];
@@ -149,7 +180,7 @@ const Navbar = () => {
           </button>
 
           {/* Logo - Hidden on mobile, visible on desktop */}
-          <Link prefetch={true} href="/" className="hidden md:block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 rounded-lg">
+          <Link href="/" className="hidden md:block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 rounded-lg">
             <Logo />
           </Link>
         </div>
@@ -159,6 +190,7 @@ const Navbar = () => {
           {navLinks.filter(link => link.href !== '/').map((link) => {
             if (link.subLinks) {
               const isSubActive = link.subLinks.some(subLink => pathname === subLink.href);
+              const isSubPending = link.subLinks.some(subLink => pendingHref === subLink.href);
               const isDropdownOpen = openDropdown === link.name;
               return (
                 <div key={link.name} className="relative group">
@@ -167,13 +199,18 @@ const Navbar = () => {
                     onClick={() => setOpenDropdown(prev => (prev === link.name ? null : link.name))}
                     aria-expanded={isDropdownOpen}
                     aria-haspopup="true"
-                    className={`flex items-center gap-1 transition-all duration-200 hover:text-on-surface active:scale-95 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm ${
-                      isSubActive
-                        ? 'text-on-surface font-semibold underline underline-offset-8 decoration-accent/40'
-                        : 'text-on-surface'
+                    className={`flex items-center gap-1.5 transition-all duration-200 hover:text-on-surface active:scale-95 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm ${
+                      isSubPending
+                        ? 'text-primary font-semibold'
+                        : isSubActive
+                          ? 'text-on-surface font-semibold underline underline-offset-8 decoration-accent/40'
+                          : 'text-on-surface'
                     }`}
                   >
-                    {link.name}
+                    <span>{link.name}</span>
+                    {isSubPending && (
+                      <span className="inline-block w-3 h-3 rounded-full border-2 border-primary border-t-transparent animate-spin" aria-hidden="true" />
+                    )}
                   </button>
                   <div className={`absolute top-full left-0 mt-2 min-w-[14rem] w-auto max-w-xs bg-white rounded-xl shadow-lg border border-outline/20 transition-all duration-200 z-50 ${
                     isDropdownOpen
@@ -182,16 +219,33 @@ const Navbar = () => {
                   }`}>
                     <div className="py-2">
                       {link.subLinks.map(subLink => (
-                        <Link prefetch={true}
-                          key={subLink.href}
-                          href={subLink.href}
-                          onClick={() => setOpenDropdown(null)}
-                          className={`block px-4 py-2 text-sm hover:bg-surface-container-high active:bg-surface-container-high/80 active:scale-[0.98] transition-all whitespace-nowrap ${
-                            pathname === subLink.href ? 'text-accent font-semibold' : 'text-on-surface'
-                          }`}
-                        >
-                          {subLink.name}
-                        </Link>
+                        <div key={subLink.href}>
+                          {subLink.sectionLabel && (
+                            <div className="px-4 pt-2 pb-1 mt-1 border-t border-outline/10 text-[10px] font-label uppercase tracking-wider text-on-surface/55 font-semibold">
+                              {subLink.sectionLabel}
+                            </div>
+                          )}
+                          <Link
+                            href={subLink.href}
+                            prefetch={hoveredHref === subLink.href ? true : undefined}
+                            onMouseEnter={() => setHoveredHref(subLink.href)}
+                            onFocus={() => setHoveredHref(subLink.href)}
+                            onTouchStart={() => setHoveredHref(subLink.href)}
+                            onClick={() => handleLinkClick(subLink.href)}
+                            className={`flex items-center justify-between gap-2 px-4 py-2 text-sm hover:bg-surface-container-high active:bg-surface-container-high/80 active:scale-[0.98] transition-all whitespace-nowrap ${
+                              pendingHref === subLink.href
+                                ? 'text-primary font-semibold bg-surface-container-low'
+                                : pathname === subLink.href
+                                  ? 'text-accent font-semibold'
+                                  : 'text-on-surface'
+                            }`}
+                          >
+                            <span>{subLink.name}</span>
+                            {pendingHref === subLink.href && (
+                              <span className="inline-block w-3 h-3 rounded-full border-2 border-primary border-t-transparent animate-spin shrink-0" aria-hidden="true" />
+                            )}
+                          </Link>
+                        </div>
                       ))}
                     </div>
                   </div>
@@ -199,20 +253,28 @@ const Navbar = () => {
               );
             }
             const isActive = pathname === link.href;
+            const isPending = pendingHref === link.href;
             return (
-              <Link prefetch={true}
+              <Link
                 key={link.href || link.name}
                 href={link.href || '/'}
+                prefetch={true}
+                onClick={() => handleLinkClick(link.href)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`transition-all duration-200 hover:text-on-surface active:scale-95 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm ${
-                  isActive
-                    ? 'text-on-surface font-semibold underline underline-offset-8 decoration-accent/40'
-                    : link.highlight
-                      ? 'text-accent font-medium'
-                      : 'text-on-surface'
+                className={`inline-flex items-center gap-1.5 transition-all duration-200 hover:text-on-surface active:scale-95 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm ${
+                  isPending
+                    ? 'text-primary font-semibold'
+                    : isActive
+                      ? 'text-on-surface font-semibold underline underline-offset-8 decoration-accent/40'
+                      : link.highlight
+                        ? 'text-accent font-medium'
+                        : 'text-on-surface'
                 }`}
               >
-                {link.name}
+                <span>{link.name}</span>
+                {isPending && (
+                  <span className="inline-block w-3 h-3 rounded-full border-2 border-primary border-t-transparent animate-spin" aria-hidden="true" />
+                )}
               </Link>
             );
           })}
@@ -222,19 +284,23 @@ const Navbar = () => {
         <div className="flex items-center gap-2 md:gap-4 shrink-0">
           {/* Reviews Link - Mobile Only */}
           <Link
-            prefetch={true}
             href="/reviews"
             className="md:hidden text-on-surface px-3 py-2 rounded-full font-medium text-[11px] tracking-[0.05em] hover:bg-black/5 active:bg-black/10 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           >
             {t.reviews}
           </Link>
 
-          <button
-            onClick={handleBookNow}
-            className="btn-primary px-4 md:px-8 py-2.5 text-[11px] md:text-sm tracking-[0.1em]"
+          <Link
+            prefetch={true}
+            href="/book-astrology-reading-online"
+            onClick={handleBookNowClick}
+            className="btn-primary inline-flex items-center justify-center gap-1.5 px-4 md:px-8 py-2.5 text-[11px] md:text-sm tracking-[0.1em]"
           >
-            {t.bookNow}
-          </button>
+            <span>{t.bookNow}</span>
+            {pendingHref === '/book-astrology-reading-online' && (
+              <span className="inline-block w-3 h-3 rounded-full border-2 border-white border-t-transparent animate-spin" aria-hidden="true" />
+            )}
+          </Link>
         </div>
       </div>
     </nav>
@@ -247,12 +313,11 @@ const Navbar = () => {
       role="dialog"
       aria-modal="true"
       aria-label="Mobile Navigation"
-      data-lenis-prevent
       className="fixed inset-0 bg-surface z-[100] md:hidden animate-drawer-in"
     >
       <div className="flex flex-col h-full p-6 overflow-y-auto">
         <div className="flex items-center justify-between mb-8 shrink-0">
-          <Link prefetch={true} href="/" onClick={closeMenu} className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-lg">
+          <Link href="/" onClick={closeMenu} className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-lg">
             <Logo />
           </Link>
           <button
@@ -281,17 +346,23 @@ const Navbar = () => {
                     {link.subLinks.map(subLink => {
                       const isActive = pathname === subLink.href;
                       return (
-                        <Link prefetch={true}
-                          key={subLink.href}
-                          href={subLink.href}
-                          onClick={closeMenu}
-                          aria-current={isActive ? 'page' : undefined}
-                          className={`text-base font-normal py-0.5 block transition-all active:scale-[0.98] active:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg ${
-                            isActive ? 'text-accent font-medium' : 'text-on-surface/80 hover:text-on-surface'
-                          }`}
-                        >
-                          {subLink.name}
-                        </Link>
+                        <div key={subLink.href}>
+                          {subLink.sectionLabel && (
+                            <div className="pt-2 pb-0.5 text-[10px] font-label uppercase tracking-wider text-on-surface/55 font-semibold">
+                              {subLink.sectionLabel}
+                            </div>
+                          )}
+                          <Link
+                            href={subLink.href}
+                            onClick={() => handleLinkClick(subLink.href)}
+                            aria-current={isActive ? 'page' : undefined}
+                            className={`text-base font-normal py-0.5 block transition-all active:scale-[0.98] active:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg ${
+                              isActive ? 'text-accent font-medium' : 'text-on-surface/80 hover:text-on-surface'
+                            }`}
+                          >
+                            {subLink.name}
+                          </Link>
+                        </div>
                       );
                     })}
                   </div>
@@ -306,9 +377,9 @@ const Navbar = () => {
                 className="px-1 animate-nav-item"
                 style={{ animationDelay: `${idx * 50 + 50}ms` }}
               >
-                <Link prefetch={true}
+                <Link
                   href={link.href || '/'}
-                  onClick={closeMenu}
+                  onClick={() => handleLinkClick(link.href)}
                   aria-current={isActive ? 'page' : undefined}
                   className={`text-lg font-medium tracking-wide py-1 block transition-all active:scale-[0.98] active:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg ${
                     isActive ? 'text-accent font-semibold' : link.highlight ? 'text-accent' : 'text-on-surface hover:text-accent'
@@ -325,12 +396,13 @@ const Navbar = () => {
           className="mt-auto pt-6 pb-6 border-t border-outline/20 shrink-0 animate-nav-item"
           style={{ animationDelay: `${navLinks.length * 50 + 100}ms` }}
         >
-          <button
-            onClick={handleBookNow}
-            className="btn-primary w-full py-3.5 text-xs tracking-[0.1em] text-center shadow-lg"
+          <Link
+            href="/book-astrology-reading-online"
+            onClick={handleBookNowClick}
+            className="btn-primary block w-full py-3.5 text-xs tracking-[0.1em] text-center shadow-lg"
           >
             {t.bookConsultation}
-          </button>
+          </Link>
 
           <div className="flex flex-col items-center mt-6 gap-2">
             <p className="text-base text-accent font-hindi">
