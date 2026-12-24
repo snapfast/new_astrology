@@ -47,7 +47,7 @@ const DailyPanchangComponent = ({ className = "" }: DailyPanchangProps) => {
   return (
     <section className={`py-16 bg-surface-bright relative overflow-hidden ${className}`}>
       <div className="max-w-7xl mx-auto px-8 relative z-10">
-        <div className="bg-white border border-outline/20 rounded-3xl p-8 md:p-12 shadow-sm hover:shadow-md transition-shadow duration-300">
+        <div className="bg-white border border-outline/20 rounded-3xl p-8 md:p-12 shadow-sm">
           <div className="flex flex-col lg:flex-row items-center gap-12 relative">
             <div className="lg:w-1/2">
               <h2 className="text-2xl md:text-4xl font-normal font-headline text-on-surface mb-6 leading-tight">{t.title}</h2>
@@ -90,7 +90,7 @@ const DailyPanchangComponent = ({ className = "" }: DailyPanchangProps) => {
             </div>
 
             <div className="lg:w-1/2 w-full grid grid-cols-2 md:grid-cols-3 gap-8">
-              <div className="space-y-3 hover:bg-on-surface/[0.02] p-2 -m-2 rounded-xl transition-colors duration-300">
+              <div className="space-y-3">
                 <p className="text-on-surface uppercase font-label text-[9px] tracking-widest whitespace-nowrap">{t.tithi}</p>
                 {(panchang.tithisList || [{ name: panchang.tithi, sanskrit: panchang.tithiSanskrit, end: panchang.tithiEnd, paksha: panchang.paksha, pakshaSanskrit: panchang.pakshaSanskrit }]).map((item, idx) => (
                   <div key={idx} className="space-y-0.5 border-l border-accent/10 pl-2">
@@ -105,7 +105,7 @@ const DailyPanchangComponent = ({ className = "" }: DailyPanchangProps) => {
                 ))}
               </div>
 
-              <div className="space-y-3 hover:bg-on-surface/[0.02] p-2 -m-2 rounded-xl transition-colors duration-300">
+              <div className="space-y-3">
                 <p className="text-on-surface uppercase font-label text-[9px] tracking-widest whitespace-nowrap">{t.nakshatra}</p>
                 {(panchang.nakshatrasList || [{ name: panchang.nakshatra, sanskrit: panchang.nakshatraSanskrit, end: panchang.nakshatraEnd }]).map((item, idx) => (
                   <div key={idx} className="space-y-0.5 border-l border-accent/10 pl-2">
@@ -120,7 +120,7 @@ const DailyPanchangComponent = ({ className = "" }: DailyPanchangProps) => {
                 ))}
               </div>
 
-              <div className="space-y-3 hover:bg-on-surface/[0.02] p-2 -m-2 rounded-xl transition-colors duration-300">
+              <div className="space-y-3">
                 <p className="text-on-surface uppercase font-label text-[9px] tracking-widest whitespace-nowrap">{t.yoga}</p>
                 {(panchang.yogasList || [{ name: panchang.yoga, sanskrit: panchang.yogaSanskrit, end: panchang.yogaEnd }]).map((item, idx) => (
                   <div key={idx} className="space-y-0.5 border-l border-accent/10 pl-2">
@@ -135,7 +135,7 @@ const DailyPanchangComponent = ({ className = "" }: DailyPanchangProps) => {
                 ))}
               </div>
 
-              <div className="space-y-3 hover:bg-on-surface/[0.02] p-2 -m-2 rounded-xl transition-colors duration-300">
+              <div className="space-y-3">
                 <p className="text-on-surface uppercase font-label text-[9px] tracking-widest whitespace-nowrap">{t.karana}</p>
                 {(panchang.karanasList || [{ name: panchang.karana, sanskrit: panchang.karanaSanskrit, end: panchang.karanaEnd }]).map((item, idx) => (
                   <div key={idx} className="space-y-0.5 border-l border-accent/10 pl-2">
@@ -150,7 +150,7 @@ const DailyPanchangComponent = ({ className = "" }: DailyPanchangProps) => {
                 ))}
               </div>
 
-              <div className="space-y-3 hover:bg-on-surface/[0.02] p-2 -m-2 rounded-xl transition-colors duration-300">
+              <div className="space-y-3">
                 <p className="text-on-surface uppercase font-label text-[9px] tracking-widest whitespace-nowrap">{t.vara}</p>
                 <div className="space-y-0.5 border-l border-accent/10 pl-2">
                   <p className="text-sm md:text-base font-headline text-on-surface whitespace-nowrap">{panchang.vara}</p>

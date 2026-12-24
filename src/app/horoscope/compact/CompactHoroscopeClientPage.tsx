@@ -198,7 +198,7 @@ const CompactHoroscopeContent = () => {
                 </thead>
                 <tbody className="divide-y divide-outline/10">
                   {chartData.planets.map((p, idx) => (
-                    <tr key={idx} className="hover:bg-surface-container-lowest transition-colors font-body">
+                    <tr key={idx} className="font-body">
                       <td className="px-2 py-1 xl:px-3 xl:py-1.5 text-[11px] xl:text-[12px] 2xl:text-[13px] font-semibold text-on-surface">
                         {p.name}{p.isRetrograde && <span className="ml-0.5 text-black font-normal">*</span>}
                         {p.isCombust && <span className="ml-0.5 text-[9px] text-black font-normal">^</span>}

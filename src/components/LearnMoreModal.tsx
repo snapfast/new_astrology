@@ -80,7 +80,7 @@ const LearnMoreModal: FC<LearnMoreModalProps> = ({ isOpen, onClose }) => {
         {/* Content Stack */}
         <div className="space-y-4 pt-1">
           {/* Section 1: Sample Reports */}
-          <div className="p-4 rounded-2xl bg-surface-bright border border-outline/15 hover:border-primary/30 transition-all space-y-3">
+          <div className="p-4 rounded-2xl bg-surface-bright border border-outline/15 space-y-3">
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 flex items-center justify-center shrink-0 mt-0.5 bg-primary/10 rounded-full">
                 <span className="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">folder_open</span>
@@ -117,7 +117,7 @@ const LearnMoreModal: FC<LearnMoreModalProps> = ({ isOpen, onClose }) => {
           </div>
 
           {/* Section 2: Spiritual Insights */}
-          <div className="p-4 rounded-2xl bg-surface-bright border border-outline/15 hover:border-primary/30 transition-all space-y-3">
+          <div className="p-4 rounded-2xl bg-surface-bright border border-outline/15 space-y-3">
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 flex items-center justify-center shrink-0 mt-0.5 bg-primary/10 rounded-full">
                 <span className="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">alternate_email</span>

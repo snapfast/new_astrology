@@ -1,7 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHeader from '@/components/PageHeader';
@@ -24,7 +25,7 @@ const StotraVerseCard: React.FC<StotraVerseCardProps> = ({
   return (
     <article
       id={idAttr}
-      className="scroll-mt-24 bg-white border border-outline/20 rounded-2xl p-4 md:p-5 shadow-sm transition-all hover:shadow-md"
+      className="scroll-mt-24 bg-white border border-outline/20 rounded-2xl p-4 md:p-5 shadow-sm"
     >
       <div className="flex items-center justify-between mb-2.5 border-b border-outline/10 pb-2">
         <div className="flex items-center gap-2">
@@ -79,11 +80,23 @@ interface StotraPageClientProps {
 }
 
 const StotraPageClient: React.FC<StotraPageClientProps> = ({ slug }) => {
+  const pathname = usePathname();
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
   const stotra = STOTRAS_BY_SLUG[slug];
   const { all } = getGroupedStotras();
   const currentIdx = all.findIndex((item) => item.slug === slug);
   const prevStotra = currentIdx > 0 ? all[currentIdx - 1] : null;
   const nextStotra = currentIdx >= 0 && currentIdx < all.length - 1 ? all[currentIdx + 1] : null;
+
+  useEffect(() => {
+    setPendingHref(null);
+  }, [pathname]);
+
+  const markPending = (href: string) => {
+    if (pathname !== href) {
+      setPendingHref(href);
+    }
+  };
 
   return (
     <main className="min-h-screen bg-background">
@@ -181,7 +194,10 @@ const StotraPageClient: React.FC<StotraPageClientProps> = ({ slug }) => {
             <Link
               href={prevStotra.href}
               prefetch={true}
-              className="btn-secondary inline-flex items-center gap-1.5 px-4 py-1.5 text-xs"
+              onClick={() => markPending(prevStotra.href)}
+              className={`btn-secondary inline-flex items-center gap-1.5 px-4 py-1.5 text-xs ${
+                pendingHref === prevStotra.href ? 'underline-loader-track' : ''
+              }`}
             >
               <span aria-hidden="true">&larr;</span>
               <span>{prevStotra.navLabel}</span>
@@ -193,7 +209,10 @@ const StotraPageClient: React.FC<StotraPageClientProps> = ({ slug }) => {
           <Link
             href="/stotras"
             prefetch={true}
-            className="text-xs font-label text-on-surface/75 hover:text-primary transition-colors underline underline-offset-4"
+            onClick={() => markPending('/stotras')}
+            className={`pb-0.5 text-xs font-label text-on-surface/75 hover:text-primary transition-colors underline underline-offset-4 ${
+              pendingHref === '/stotras' ? 'underline-loader-track text-primary font-semibold' : ''
+            }`}
           >
             All Stotras &amp; Stutis ({all.length})
           </Link>
@@ -202,7 +221,10 @@ const StotraPageClient: React.FC<StotraPageClientProps> = ({ slug }) => {
             <Link
               href={nextStotra.href}
               prefetch={true}
-              className="btn-secondary inline-flex items-center gap-1.5 px-4 py-1.5 text-xs"
+              onClick={() => markPending(nextStotra.href)}
+              className={`btn-secondary inline-flex items-center gap-1.5 px-4 py-1.5 text-xs ${
+                pendingHref === nextStotra.href ? 'underline-loader-track' : ''
+              }`}
             >
               <span>{nextStotra.navLabel}</span>
               <span aria-hidden="true">&rarr;</span>
@@ -220,13 +242,25 @@ const StotraPageClient: React.FC<StotraPageClientProps> = ({ slug }) => {
             ॥ ॐ नमो भगवते वासुदेवाय नमः ॥
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
-            <Link href="/panchang" className="btn-secondary px-5 py-2 text-xs">
+            <Link
+              href="/panchang"
+              onClick={() => markPending('/panchang')}
+              className={`btn-secondary px-5 py-2 text-xs ${pendingHref === '/panchang' ? 'underline-loader-track' : ''}`}
+            >
               Check Today&apos;s Panchang
             </Link>
-            <Link href="/free-horoscope" className="btn-secondary px-5 py-2 text-xs">
+            <Link
+              href="/free-horoscope"
+              onClick={() => markPending('/free-horoscope')}
+              className={`btn-secondary px-5 py-2 text-xs ${pendingHref === '/free-horoscope' ? 'underline-loader-track' : ''}`}
+            >
               Generate Free Kundli
             </Link>
-            <Link href="/book-astrology-reading-online" className="btn-primary px-5 py-2 text-xs">
+            <Link
+              href="/book-astrology-reading-online"
+              onClick={() => markPending('/book-astrology-reading-online')}
+              className={`btn-primary px-5 py-2 text-xs ${pendingHref === '/book-astrology-reading-online' ? 'underline-loader-track' : ''}`}
+            >
               Book Consultation
             </Link>
           </div>

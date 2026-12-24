@@ -307,7 +307,7 @@ const HoroscopeContent = () => {
                   </thead>
                   <tbody className="divide-y divide-outline/10">
                     {kpChartData.planets.map((planet) => (
-                      <tr key={planet.name} className="hover:bg-surface-container-lowest/50 transition-colors">
+                      <tr key={planet.name}>
                         <td className="px-4 py-3 font-medium text-on-surface flex items-center gap-1.5">
                           {planet.name}
                           {planet.isRetrograde && <span className="text-on-surface/50 text-[10px]">*</span>}
@@ -347,7 +347,7 @@ const HoroscopeContent = () => {
                   </thead>
                   <tbody className="divide-y divide-outline/10">
                     {kpChartData.cuspsData?.map((cusp) => (
-                      <tr key={cusp.name} className="hover:bg-surface-container-lowest/50 transition-colors">
+                      <tr key={cusp.name}>
                         <td className="px-4 py-3 font-medium text-on-surface">{cusp.name}</td>
                         <td className="px-4 py-3 text-on-surface/80">{cusp.rasi}</td>
                         <td className="px-4 py-3 text-on-surface/80 font-mono text-xs">{cusp.degree}</td>

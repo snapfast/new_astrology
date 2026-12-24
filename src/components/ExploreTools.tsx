@@ -243,15 +243,12 @@ const ExploreTools: React.FC<ExploreToolsProps> = ({ currentPath = '', className
                     {card.desc}
                   </p>
                 </div>
-                <span className="text-[10px] uppercase font-label font-bold text-accent tracking-widest mt-4 flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
-                  {isPending ? (
-                    <>
-                      <span className="inline-block w-3 h-3 rounded-full border-2 border-accent border-t-transparent animate-spin" aria-hidden="true" />
-                      <span>Opening...</span>
-                    </>
-                  ) : (
-                    <span>{card.action} &rarr;</span>
-                  )}
+                <span
+                  className={`text-[10px] uppercase font-label font-bold tracking-widest mt-4 pb-1 w-fit inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform ${
+                    isPending ? 'underline-loader-track text-primary' : 'text-accent'
+                  }`}
+                >
+                  {card.action} &rarr;
                 </span>
               </Link>
             );

@@ -267,7 +267,7 @@ const BiorhythmContent = () => {
               {biorhythmData.cycles.map((cycle) => (
                 <div
                   key={cycle.name}
-                  className="bg-white border border-outline/20 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group"
+                  className="bg-white border border-outline/20 rounded-2xl p-5 shadow-sm relative overflow-hidden"
                 >
                   <div className="relative z-10">
                     <div className="flex justify-between items-start mb-3">

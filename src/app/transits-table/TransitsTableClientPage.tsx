@@ -173,7 +173,7 @@ const TransitsTableClientPage = () => {
                   const planetSanskrit = PLANET_NAMES[planetName]?.sanskrit || planetName;
 
                   return (
-                    <tr key={planetName} className="hover:bg-surface/50 transition-colors">
+                    <tr key={planetName}>
                       <td className="px-4 py-3 font-semibold text-on-surface flex items-center gap-1.5">
                          {planetName} <span className="font-hindi text-xs font-normal text-on-surface/70">({planetSanskrit})</span>
                       </td>

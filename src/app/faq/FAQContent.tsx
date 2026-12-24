@@ -82,7 +82,7 @@ export default function FAQContent() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {VARGA_CHARTS.map((chart, idx) => (
-                <div key={idx} className="bg-white border border-outline/20 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300 text-left">
+                <div key={idx} className="bg-white border border-outline/20 rounded-2xl p-6 shadow-sm text-left">
                   <div className="flex justify-between items-start gap-4 mb-3">
                     <span className="text-xs font-bold text-accent bg-accent/10 px-2.5 py-1 rounded-md uppercase font-label">
                       {chart.id}

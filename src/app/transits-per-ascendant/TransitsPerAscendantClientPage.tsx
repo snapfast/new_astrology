@@ -99,7 +99,7 @@ const TransitsPerAscendantClientPage = () => {
           {ascendantData.map((item) => (
             <div
               key={item.signIndex}
-              className="bg-white border border-outline/20 rounded-2xl p-4 md:p-5 shadow-sm flex flex-col justify-between space-y-4 hover:shadow-md transition-shadow"
+              className="bg-white border border-outline/20 rounded-2xl p-4 md:p-5 shadow-sm flex flex-col justify-between space-y-4"
             >
               {/* Card Header */}
               <div className="border-b border-outline/20 pb-3 flex flex-col space-y-1.5">

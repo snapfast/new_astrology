@@ -216,7 +216,7 @@ export default function PanchPakshiClientPage() {
                   return (
                     <div
                       key={idx}
-                      className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border border-outline/20 bg-surface/30 hover:bg-surface/60 transition-colors gap-3"
+                      className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border border-outline/20 bg-surface/30 gap-3"
                     >
                       <div className="space-y-1">
                         <span className="text-xs font-medium text-on-surface/60 uppercase tracking-wider block">

@@ -647,7 +647,7 @@ const HoroscopeContent = () => {
                 {chartData.planets.map((p, idx) => (
                   <tr
                     key={idx}
-                    className="hover:bg-surface-container-lowest transition-colors font-body"
+                    className="font-body"
                   >
                     <td className="px-4 py-2.5 text-sm font-medium text-on-surface">
                       {p.name}

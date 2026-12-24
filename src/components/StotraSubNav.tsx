@@ -29,9 +29,9 @@ const StotraSubNav = ({ currentPath }: StotraSubNavProps) => {
   const pillClass = (href: string) => {
     const isActive = currentPath === href;
     const isPending = pendingHref === href;
-    return `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-label transition-all border whitespace-nowrap active:scale-95 ${
+    return `px-3 py-1 rounded-full text-xs font-label transition-all border whitespace-nowrap active:scale-95 ${
       isPending
-        ? 'bg-primary/90 text-white border-primary font-semibold shadow-sm'
+        ? 'underline-loader-track bg-primary/90 text-white border-primary font-semibold shadow-sm'
         : isActive
           ? 'bg-primary text-white border-primary font-semibold shadow-sm'
           : 'bg-surface-container-lowest text-on-surface border-outline/25 hover:border-primary/40 hover:bg-primary/5 hover:text-primary'
@@ -50,7 +50,7 @@ const StotraSubNav = ({ currentPath }: StotraSubNavProps) => {
             <Link
               href="/"
               onClick={() => handleNavClick('/')}
-              className="hover:text-primary transition-colors"
+              className={`pb-0.5 hover:text-primary transition-colors ${pendingHref === '/' ? 'underline-loader-track text-primary font-semibold' : ''}`}
             >
               Home
             </Link>
@@ -60,7 +60,7 @@ const StotraSubNav = ({ currentPath }: StotraSubNavProps) => {
                 <Link
                   href="/stotras"
                   onClick={() => handleNavClick('/stotras')}
-                  className="hover:text-primary transition-colors"
+                  className={`pb-0.5 hover:text-primary transition-colors ${pendingHref === '/stotras' ? 'underline-loader-track text-primary font-semibold' : ''}`}
                 >
                   Stotras &amp; Stutis
                 </Link>
@@ -81,10 +81,7 @@ const StotraSubNav = ({ currentPath }: StotraSubNavProps) => {
             aria-current={currentPath === '/stotras' ? 'page' : undefined}
             className={pillClass('/stotras')}
           >
-            <span>All Stotras &amp; Stutis ({STOTRAS.length})</span>
-            {pendingHref === '/stotras' && (
-              <span className="inline-block w-3 h-3 rounded-full border-2 border-white border-t-transparent animate-spin" aria-hidden="true" />
-            )}
+            All Stotras &amp; Stutis ({STOTRAS.length})
           </Link>
         </div>
 
@@ -102,10 +99,7 @@ const StotraSubNav = ({ currentPath }: StotraSubNavProps) => {
                 aria-current={currentPath === item.href ? 'page' : undefined}
                 className={pillClass(item.href)}
               >
-                <span>{item.navLabel}</span>
-                {pendingHref === item.href && (
-                  <span className="inline-block w-3 h-3 rounded-full border-2 border-white border-t-transparent animate-spin" aria-hidden="true" />
-                )}
+                {item.navLabel}
               </Link>
             ))}
           </div>
@@ -123,10 +117,7 @@ const StotraSubNav = ({ currentPath }: StotraSubNavProps) => {
                 aria-current={currentPath === item.href ? 'page' : undefined}
                 className={pillClass(item.href)}
               >
-                <span>{item.navLabel}</span>
-                {pendingHref === item.href && (
-                  <span className="inline-block w-3 h-3 rounded-full border-2 border-white border-t-transparent animate-spin" aria-hidden="true" />
-                )}
+                {item.navLabel}
               </Link>
             ))}
           </div>
