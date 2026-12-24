@@ -5,7 +5,6 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHeader from '@/components/PageHeader';
 import { REVIEWS } from '@/lib/reviews';
-import JsonLd from '@/components/JsonLd';
 import StarRating from '@/components/StarRating';
 import { useLanguage } from '@/context/LanguageContext';
 import { sendGAEvent } from '@next/third-parties/google';
@@ -34,34 +33,8 @@ export default function ReviewsClientPage() {
   const { lang } = useLanguage();
   const t = TRANSLATIONS.en;
 
-  const reviewsSchema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Bali Astrology - Vedic Astrology Consultation",
-    "description": "Professional Vedic Astrology consultations by Pandit Rahul Bali Ji.",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": REVIEWS.length.toString()
-    },
-    "review": REVIEWS.map(r => ({
-      "@type": "Review",
-      "author": {
-        "@type": "Person",
-        "name": r.name
-      },
-      "datePublished": r.date,
-      "reviewBody": r.review,
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5"
-      }
-    }))
-  };
-
   return (
     <main className="min-h-screen bg-surface">
-      <JsonLd data={reviewsSchema} />
       <Navbar />
       <PageHeader
         title={t.title}

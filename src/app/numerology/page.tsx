@@ -1,44 +1,32 @@
 import { Metadata } from 'next';
 import NumerologyClientPage from './NumerologyClientPage';
 import JsonLd from '@/components/JsonLd';
-import { generateWebPageSchema, getAlternates } from '@/lib/seo';
+import { buildPageMetadata, generateWebPageSchema, SITE_URL } from '@/lib/seo';
 
-const title = 'Numerology';
-const description = 'Discover your Mulank, Bhagyank, and Namank with detailed numerological analysis using Chaldean and Pythagorean systems.';
-const url = 'https://baliastrology.com/numerology';
+const title = 'Vedic, Chaldean & Pythagorean Numerology Calculator';
+const description = 'Discover your Mulank (Birth Number), Bhagyank (Destiny Number), and Namank (Name Number) with detailed Chaldean and Pythagorean numerology analysis.';
+const path = '/numerology';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title,
   description,
-  alternates: getAlternates('/numerology'),
-  openGraph: {
-    title: `${title} | Bali Astrology`,
-    description,
-    url,
-    siteName: 'Bali Astrology',
-    type: 'website',
-    images: [
-      {
-        url: 'https://baliastrology.com/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: `${title} | Bali Astrology`,
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `${title} | Bali Astrology`,
-    description,
-    images: ['https://baliastrology.com/og-image.png'],
-  },
-};
+  path,
+  keywords: [
+    'Numerology Calculator', 'Chaldean Numerology', 'Pythagorean Numerology',
+    'Mulank Calculator', 'Bhagyank Calculator', 'Namank Name Numerology', 'Vedic Numerology'
+  ],
+  ogAlt: `${title} | Bali Astrology`,
+});
 
 export default function NumerologyPage() {
   const jsonLd = generateWebPageSchema(
     `${title} | Bali Astrology`,
     description,
-    url
+    `${SITE_URL}${path}`,
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Numerology Calculator', path },
+    ]
   );
 
   return (

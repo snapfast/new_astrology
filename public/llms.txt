@@ -27,7 +27,13 @@ Bali Astrology provides free, precise Vedic (Parashari) and Krishnamurti Paddhat
 - [Panch Pakshi](https://baliastrology.com/panch-pakshi): South Indian Pancha Pakshi Shastra calculations for daily activity states based on birth Nakshatra.
 - [Biorhythm Calculator](https://baliastrology.com/biorhythm): Physical, emotional, and intellectual cycles based on birth date.
 - [Birth Time Rectification (BTR)](https://baliastrology.com/btr): Tool assisting in refining precise birth timing using astrological indicators.
-- [Stotras & Stutis Library](https://baliastrology.com/stotras): Collection of authentic Sanskrit hymns (Navagraha Stotram, Ganesh Stuti, Ganesha Pancharatnam, Saraswati Stuti, Surya Ashtakam, Shiva Panchakshara Stotram, and Mahalakshmi Ashtakam) with IAST transliteration and meanings.
+- [Stotras & Stutis Library](https://baliastrology.com/stotras): Collection of authentic Sanskrit hymns with IAST transliteration and English meanings.
 - [Navagraha Stotram](https://baliastrology.com/navagraha-stotram): Traditional hymn of Sage Veda Vyasa to the nine planetary deities with Sanskrit shlokas, English translation, and astrological benefits.
+- [Ganesh Stuti](https://baliastrology.com/ganesh-stuti): Invocatory prayer to Lord Ganesha for auspicious beginnings and clarity.
+- [Ganesha Pancharatnam](https://baliastrology.com/ganesha-pancharatnam): Adi Shankaracharya's five-verse hymn (Mudākaraṭṭa Modakam) to Sri Maha Ganapati.
+- [Saraswati Stuti](https://baliastrology.com/saraswati-stuti): Classical hymn (Yā Kundendu Tuṣārahāradhavalā) invoking Goddess Saraswati for wisdom and speech.
+- [Surya Ashtakam](https://baliastrology.com/surya-ashtakam): Eight-verse hymn to Aditya (Surya) for vitality, clarity, and solar grace.
+- [Shiva Panchakshara Stotram](https://baliastrology.com/shiva-panchakshara-stotram): Adi Shankaracharya's five-syllable hymn (Nāgendrahārāya) for inner stillness.
+- [Mahalakshmi Ashtakam](https://baliastrology.com/mahalakshmi-ashtakam): Eight-verse hymn (Namastestu Mahāmāye) invoked for spiritual and material abundance.
 
 

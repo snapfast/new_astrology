@@ -1,42 +1,34 @@
 import React from 'react';
 import { Metadata } from 'next';
 import FAQContent from './FAQContent';
-import { getAlternates } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import { GENERAL_FAQS } from '@/lib/faq-data';
+import { buildPageMetadata, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "FAQ",
-  description: "Explore frequently asked questions about Vedic Astrology, Divisional Varga charts, Panch Pakshi, and Biorhythm.",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Vedic Astrology FAQ & 17 Varga Charts Guide",
+  description: "Explore frequently asked questions about Vedic Astrology, all 17 Divisional Varga charts, the Panch Pakshi system, Biorhythm cycles, and chart accuracy.",
+  path: "/faq",
   keywords: [
-    "bali", "astro", "astrology", "india", "haryana", "miracle", "dharma", "remedy", "happiness",
-    "Vedic Astrology FAQ", "all 17 varga charts", "divisional charts in hindi",
-    "Panch Pakshi system", "Panch Pakshi calculator", "Biorhythm system", "Biorhythm cycles",
-    "D9 Navamsha usage", "D10 Dashamsha career", "Astrology questions", "Rahul Bali FAQ"
+    "Vedic Astrology FAQ", "all 17 varga charts", "divisional charts explained",
+    "Panch Pakshi system", "Biorhythm cycles", "D9 Navamsha usage",
+    "D10 Dashamsha career", "Rahul Bali FAQ"
   ],
-  alternates: getAlternates("/faq"),
-  openGraph: {
-    title: "FAQ | Bali Astrology",
-    description: "Explore frequently asked questions about Vedic Astrology, Divisional Varga charts, Panch Pakshi, and Biorhythm.",
-    url: "https://baliastrology.com/faq",
-    siteName: "Bali Astrology",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Vedic Astrology FAQ - Bali Astrology",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "FAQ | Bali Astrology",
-    description: "Explore frequently asked questions about Vedic Astrology, Divisional Varga charts, Panch Pakshi, and Biorhythm.",
-    images: ["/og-image.png"],
-  },
-};
+  ogAlt: "Vedic Astrology FAQ & 17 Varga Charts Guide - Bali Astrology",
+});
 
 export default function FAQPage() {
-  return <FAQContent />;
+  const faqSchema = generateFAQSchema(GENERAL_FAQS);
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "FAQ", path: "/faq" },
+  ]);
+
+  return (
+    <>
+      <JsonLd data={faqSchema} />
+      <JsonLd data={breadcrumbSchema} />
+      <FAQContent />
+    </>
+  );
 }

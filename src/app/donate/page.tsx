@@ -4,7 +4,7 @@ import { getAlternates } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: "Donate",
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: true },
   description: "Support Pandit Rahul Bali Ji's work in Vedic Astrology. Your contributions help maintain this platform and provide free astrological tools to everyone.",
   keywords: [
     "bali", "astro", "astrology", "india", "haryana", "miracle", "dharma", "remedy", "happiness",

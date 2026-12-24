@@ -6,50 +6,30 @@ import AboutClient from '@/components/AboutClient';
 import PageHeader from '@/components/PageHeader';
 import JsonLd from '@/components/JsonLd';
 import ExploreTools from '@/components/ExploreTools';
-import { getAlternates } from '@/lib/seo';
+import { buildPageMetadata, generateBreadcrumbSchema, SITE_URL } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Discover the journey of Pandit Rahul Bali Ji, offering serene insights, traditional Vedic wisdom, and practical life remedies.",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Pandit Rahul Bali Ji — Vedic Astrologer",
+  description: "Discover the journey of Pandit Rahul Bali Ji, offering serene insights, traditional Vedic Jyotish wisdom, and practical life remedies.",
+  path: "/about",
   keywords: [
-    "bali", "astro", "astrology", "india", "haryana", "miracle", "dharma", "remedy", "happiness",
-    "About Rahul Bali", "Vedic Astrologer",
+    "About Rahul Bali", "Pandit Rahul Bali Ji", "Vedic Astrologer",
     "Jyotish Shastra practitioner", "astrology life remedies", "Bali Astrology bio"
   ],
-  alternates: getAlternates("/about"),
-  openGraph: {
-    title: "About | Bali Astrology",
-    description: "Discover the journey of Pandit Rahul Bali Ji, offering serene insights, traditional Vedic wisdom, and practical life remedies.",
-    url: "https://baliastrology.com/about",
-    siteName: "Bali Astrology",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "About Pandit Rahul Bali Ji - Bali Astrology",
-      },
-    ],
-    locale: "en_US",
-    type: "profile",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About | Bali Astrology",
-    description: "Discover the journey of Pandit Rahul Bali Ji, offering serene insights, traditional Vedic wisdom, and practical life remedies.",
-    images: ["/og-image.png"],
-  },
-};
+  ogAlt: "About Pandit Rahul Bali Ji - Bali Astrology",
+  ogType: "profile",
+});
 
 export default function AboutPage() {
   const aboutSchema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
+    "url": `${SITE_URL}/about`,
     "mainEntity": {
       "@type": "Person",
       "name": "Pandit Rahul Bali",
-      "url": "https://baliastrology.com/about",
-      "image": "https://baliastrology.com/og-image.png",
+      "url": `${SITE_URL}/about`,
+      "image": `${SITE_URL}/og-image.png`,
       "sameAs": [
         "https://x.com/baliastrology",
         "https://www.instagram.com/baliastrology",
@@ -66,9 +46,15 @@ export default function AboutPage() {
     }
   };
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+  ]);
+
   return (
     <main className="min-h-screen bg-surface">
       <JsonLd data={aboutSchema} />
+      <JsonLd data={breadcrumbSchema} />
       <Navbar />
       <PageHeader
         title="Pandit Rahul Bali Ji"

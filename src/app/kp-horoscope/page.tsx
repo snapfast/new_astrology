@@ -3,17 +3,13 @@ import KPHoroscopeClientPage from './KPHoroscopeClientPage';
 import { getAlternates } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: "KP Prashna Kundli",
-  description: "View your KP Prashna Kundli based on Horary number.",
-  keywords: [
-    "bali", "astro", "astrology", "india", "haryana", "miracle", "dharma", "remedy", "happiness",
-    "KP Prashna Kundli", "KP Horary", "Krishnamurti Paddhati", "Astrology",
-    "Prashna Chart", "Bali astrology"
-  ],
+  title: "KP Prashna Chart Report",
+  robots: { index: false, follow: true },
+  description: "View your calculated KP Prashna Kundli chart based on Horary number.",
   alternates: getAlternates("/kp-horoscope"),
   openGraph: {
-    title: "KP Prashna Kundli | Bali Astrology",
-    description: "View your KP Prashna Kundli based on Horary number.",
+    title: "KP Prashna Chart Report | Bali Astrology",
+    description: "View your calculated KP Prashna Kundli chart based on Horary number.",
     url: "https://baliastrology.com/kp-horoscope",
     siteName: "Bali Astrology",
     images: [
@@ -29,8 +25,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "KP Prashna Kundli | Bali Astrology",
-    description: "View your KP Prashna Kundli based on Horary number.",
+    title: "KP Prashna Chart Report | Bali Astrology",
+    description: "View your calculated KP Prashna Kundli chart based on Horary number.",
     images: ["/og-image.png"],
   },
 };

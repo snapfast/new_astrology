@@ -1,47 +1,32 @@
 import { Metadata } from 'next';
 import TransitsClientPage from './TransitsClientPage';
 import JsonLd from '@/components/JsonLd';
-import { generateWebPageSchema, getAlternates } from '@/lib/seo';
+import { buildPageMetadata, generateWebPageSchema, SITE_URL } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Planetary Transits (Gochar)',
-  description: 'Track the movements (Gochara) of all nine Vedic planets across Rashi (Signs) and Nakshatras (Asterisms).',
+const title = 'Planetary Transits (Gochar) Tracker';
+const description = 'Track the live movements (Gochara) of all Vedic planets across Rashi (Signs) and Nakshatras (Asterisms), including retrograde and combust dates.';
+const path = '/transits';
+
+export const metadata: Metadata = buildPageMetadata({
+  title,
+  description,
+  path,
   keywords: [
-    "bali", "astro", "astrology", "india", "haryana", "miracle", "dharma", "remedy", "happiness",
-    "Planetary Transits", "Gochar Tracker", "Vedic Astrology Transits", "planetary shifts",
-    "Gochara online", "planet movements", "Pandit Rahul Bali transits",
-    "Rashi transit details", "Nakshatra transit", "all 9 planets gochar"
+    'Planetary Transits', 'Gochar Tracker', 'Vedic Astrology Transits',
+    'Gochara online', 'Rashi transit details', 'Nakshatra transit', 'Graha Gochar'
   ],
-  alternates: getAlternates("/transits"),
-  openGraph: {
-    title: 'Planetary Transits (Gochar) | Bali Astrology',
-    description: 'Track the movements of all nine Vedic planets across signs and nakshatras.',
-    url: "https://baliastrology.com/transits",
-    siteName: "Bali Astrology",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Planetary Transits - Bali Astrology",
-      },
-    ],
-    locale: "en_US",
-    type: 'website',
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: 'Planetary Transits (Gochar) | Bali Astrology',
-    description: 'Track the movements of all nine Vedic planets across signs and nakshatras.',
-    images: ["/og-image.png"],
-  },
-};
+  ogAlt: 'Planetary Transits - Bali Astrology',
+});
 
 export default function TransitsPage() {
   const schema = generateWebPageSchema(
-    "Planetary Transits (Gochar)",
-    "Track the movements (Gochara) of all nine Vedic planets across Rashi (Signs) and Nakshatras (Asterisms).",
-    "https://baliastrology.com/transits"
+    title,
+    description,
+    `${SITE_URL}${path}`,
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Planetary Transits (Gochar)', path },
+    ]
   );
 
   return (

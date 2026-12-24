@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/private/', '/api/', '/horoscope/compact', '/donate'],
+      disallow: ['/private/', '/api/'],
     },
     sitemap: 'https://baliastrology.com/sitemap.xml',
   }

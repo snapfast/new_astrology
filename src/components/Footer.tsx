@@ -6,16 +6,20 @@ import { sendGAEvent } from '@next/third-parties/google';
 
 const TRANSLATIONS = {
   desc: 'Guided by the stars, grounded in ancient wisdom. Professional Vedic astrology services for spiritual clarity and alignment.',
-  services: 'Services',
+  services: 'Services & Tools',
   dailyPanchang: 'Daily Panchang',
   hora: 'Planetary Hours (Hora)',
+  transits: 'Planetary Transits',
+  panchPakshi: 'Panch Pakshi',
   freeKundli: 'Free Kundli',
-  consultation: 'Consultation',
-  premium: 'Premium Appointment',
+  kpPrashna: 'KP Prashna (1–249)',
+  numerology: 'Numerology',
+  consultation: 'Book Consultation',
+  reviews: 'Client Reviews',
+  donate: 'Support & Donate',
   followUs: 'Follow Us',
   company: 'Company',
   aboutUs: 'About Us',
-  blog: 'Blog',
   rights: 'Bali Astrology Services © 2026. All rights reserved.',
   privacy: 'Privacy',
   terms: 'Terms',
@@ -39,15 +43,16 @@ const Footer = () => {
         </div>
         <div>
           <h6 className="text-on-surface mb-8 font-semibold uppercase font-label text-[10px] tracking-widest">{t.services}</h6>
-          <ul className="space-y-5 text-sm">
+          <ul className="space-y-3.5 text-sm">
             <li><Link prefetch={true} href="/panchang" className="text-accent font-medium text-left">{t.dailyPanchang}</Link></li>
             <li><Link prefetch={true} href="/hora" className="text-on-surface font-normal text-left">{t.hora}</Link></li>
+            <li><Link prefetch={true} href="/transits" className="text-on-surface font-normal text-left">{t.transits}</Link></li>
+            <li><Link prefetch={true} href="/panch-pakshi" className="text-on-surface font-normal text-left">{t.panchPakshi}</Link></li>
+            <li><Link prefetch={true} href="/free-horoscope" className="text-on-surface font-normal text-left">{t.freeKundli}</Link></li>
+            <li><Link prefetch={true} href="/kp-horary" className="text-on-surface font-normal text-left">{t.kpPrashna}</Link></li>
+            <li><Link prefetch={true} href="/numerology" className="text-on-surface font-normal text-left">{t.numerology}</Link></li>
             <li><Link prefetch={true} href="/stotras" className="text-on-surface font-normal text-left">Stotras &amp; Stutis</Link></li>
             <li><Link prefetch={true} href="/navagraha-stotram" className="text-on-surface font-normal text-left">Navagraha Stotram</Link></li>
-            <li><Link prefetch={true} href="/free-horoscope" className="text-on-surface font-normal text-left">{t.freeKundli}</Link></li>
-            <li><Link prefetch={true} href="/book-astrology-reading-online" className="text-on-surface font-normal text-left">Book a Reading</Link></li>
-            <li><Link prefetch={true} href="/book-astrology-reading-online" onClick={() => sendGAEvent({ event: 'action_click', action_name: 'footer_service_consultation' })} className="text-on-surface font-normal text-left">{t.consultation}</Link></li>
-            <li><Link prefetch={true} href="/book-astrology-reading-online" onClick={() => sendGAEvent({ event: 'action_click', action_name: 'footer_service_premium' })} className="text-on-surface font-normal text-left">{t.premium}</Link></li>
           </ul>
         </div>
         <div>
@@ -60,9 +65,21 @@ const Footer = () => {
         </div>
         <div>
           <h6 className="text-on-surface mb-8 font-semibold uppercase font-label text-[10px] tracking-widest">{t.company}</h6>
-          <ul className="space-y-5 text-sm">
+          <ul className="space-y-3.5 text-sm">
             <li><Link prefetch={true} className="text-on-surface font-normal" href="/about">{t.aboutUs}</Link></li>
+            <li>
+              <Link
+                prefetch={true}
+                href="/book-astrology-reading-online"
+                onClick={() => sendGAEvent({ event: 'action_click', action_name: 'footer_service_consultation' })}
+                className="text-on-surface font-normal text-left"
+              >
+                {t.consultation}
+              </Link>
+            </li>
+            <li><Link prefetch={true} className="text-on-surface font-normal" href="/reviews">{t.reviews}</Link></li>
             <li><Link prefetch={true} className="text-on-surface font-normal" href="/faq">{t.faq}</Link></li>
+            <li><Link prefetch={true} className="text-on-surface font-normal" href="/donate">{t.donate}</Link></li>
             <li><a onClick={() => sendGAEvent({ event: 'action_click', action_name: 'footer_company_feedback' })} className="text-on-surface font-normal" href="https://forms.gle/i2qXvXi84FvpH26N6" target="_blank" rel="noopener noreferrer">{t.feedback}</a></li>
           </ul>
         </div>
@@ -74,10 +91,6 @@ const Footer = () => {
           <Link prefetch={true} href="/terms">{t.terms}</Link>
         </div>
       </div>
-
-      {/* <audio src="/background-audio.mp3" autoPlay loop className="hidden" /> */}
-      {/* <audio src="/jai_radha_madhav.mp3" autoPlay loop className="hidden" /> */}
-
     </footer>
   );
 };

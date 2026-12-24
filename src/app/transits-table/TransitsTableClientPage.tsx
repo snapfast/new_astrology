@@ -226,6 +226,33 @@ const TransitsTableClientPage = () => {
           </div>
         )}
 
+        {/* Transit Terms Guide */}
+        <div className="bg-white border border-outline/20 rounded-3xl p-6 md:p-8 shadow-sm space-y-4">
+          <h2 className="text-xl md:text-2xl font-normal font-headline text-on-surface">
+            Understanding Vedic Transit (Gochar) Terms
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-on-surface/90 font-body leading-relaxed">
+            <div>
+              <h3 className="text-base font-semibold font-headline text-on-surface mb-1">Nakshatra &amp; Pada</h3>
+              <p>
+                Every zodiac sign spans 30 degrees across lunar mansions (Nakshatras) of 13°20&apos; each, divided into four 3°20&apos; Padas linked to Navamsha (D9) qualities.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-base font-semibold font-headline text-on-surface mb-1">Vakri (Retrograde)</h3>
+              <p>
+                Apparent backward motion of Mars through Saturn from Earth&apos;s perspective, intensifying internalized results, delays, or re-evaluation of house themes.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-base font-semibold font-headline text-on-surface mb-1">Asta (Combust)</h3>
+              <p>
+                Occurs when a planet transits closely within the Sun&apos;s orb, reducing outward expression of its natural significations while demanding humility and focus.
+              </p>
+            </div>
+          </div>
+        </div>
+
       </section>
 
       <ExploreTools currentPath="/transits-table" className="my-6 md:my-8" />

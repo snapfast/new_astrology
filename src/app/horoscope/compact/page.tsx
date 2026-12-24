@@ -4,7 +4,7 @@ import { getAlternates } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: "Compact Kundli Dashboard",
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: true },
   description: "A compact dashboard for your Vedic birth chart (Kundli). View charts, planetary positions, and dasha details.",
   keywords: [
     "bali", "astro", "astrology", "india", "haryana", "miracle", "dharma", "remedy", "happiness",

@@ -1,41 +1,30 @@
 import React from 'react';
 import { Metadata } from 'next';
 import TermsContent from './TermsContent';
-import { getAlternates } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import { buildPageMetadata, generateBreadcrumbSchema } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Terms of Service",
-  description: "Read our Terms of Service. Learn about astrological disclaimers, birth inputs, and voluntary contributions.",
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Terms of Service',
+  description: 'Read our Terms of Service covering astrological disclaimers, birth details accuracy, and voluntary donation consultations.',
+  path: '/terms',
   keywords: [
-    "bali", "astro", "astrology", "india", "haryana", "miracle", "dharma", "remedy", "happiness",
-    "Terms of Service", "astrological disclaimers", "Bali Astrology terms",
-    "consultation guidelines", "refund and payment terms"
+    'Terms of Service', 'astrological disclaimers', 'Bali Astrology terms',
+    'consultation guidelines', 'pay what you feel terms'
   ],
-  alternates: getAlternates("/terms"),
-  openGraph: {
-    title: "Terms of Service | Bali Astrology",
-    description: "Read our Terms of Service. Learn about astrological disclaimers, birth inputs, and voluntary contributions.",
-    url: "https://baliastrology.com/terms",
-    siteName: "Bali Astrology",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Terms of Service - Bali Astrology",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Terms of Service | Bali Astrology",
-    description: "Read our Terms of Service. Learn about astrological disclaimers, birth inputs, and voluntary contributions.",
-    images: ["/og-image.png"],
-  },
-};
+  ogAlt: 'Terms of Service - Bali Astrology',
+});
 
 export default function TermsPage() {
-  return <TermsContent />;
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Terms of Service', path: '/terms' },
+  ]);
+
+  return (
+    <>
+      <JsonLd data={breadcrumbSchema} />
+      <TermsContent />
+    </>
+  );
 }

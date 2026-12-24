@@ -1,46 +1,32 @@
 import { Metadata } from 'next';
 import TransitsPerAscendantClientPage from './TransitsPerAscendantClientPage';
 import JsonLd from '@/components/JsonLd';
-import { generateWebPageSchema, getAlternates } from '@/lib/seo';
+import { buildPageMetadata, generateWebPageSchema, SITE_URL } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Transits per Ascendant',
-  description: 'View daily transit Kundli charts rotated for each of the 12 Ascendants (Lagnas) calculated when the Ascendant reaches 15 degrees.',
+const title = 'Transits per Ascendant (12 Lagnas Gochar)';
+const description = 'View daily transit Kundli charts rotated for each of the 12 Ascendants (Lagnas) calculated when the Ascendant reaches 15 degrees.';
+const path = '/transits-per-ascendant';
+
+export const metadata: Metadata = buildPageMetadata({
+  title,
+  description,
+  path,
   keywords: [
-    "bali", "astro", "astrology", "india", "haryana", "miracle", "dharma", "remedy", "happiness",
-    "Transits per Ascendant", "Gochar per Lagna", "Rotated Transit Kundli", "12 Ascendants Gochar",
-    "Lagna 15 degrees transits", "Vedic Astrology Transits"
+    'Transits per Ascendant', 'Gochar per Lagna', 'Rotated Transit Kundli',
+    '12 Ascendants Gochar', 'Lagna 15 degrees transits', 'Vedic Astrology Transits'
   ],
-  alternates: getAlternates("/transits-per-ascendant"),
-  openGraph: {
-    title: 'Transits per Ascendant | Bali Astrology',
-    description: 'View daily transit Kundli charts rotated for each of the 12 Ascendants (Lagnas) calculated when the Ascendant reaches 15 degrees.',
-    url: "https://baliastrology.com/transits-per-ascendant",
-    siteName: "Bali Astrology",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Transits per Ascendant - Bali Astrology",
-      },
-    ],
-    locale: "en_US",
-    type: 'website',
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: 'Transits per Ascendant | Bali Astrology',
-    description: 'View daily transit Kundli charts rotated for each of the 12 Ascendants (Lagnas) calculated when the Ascendant reaches 15 degrees.',
-    images: ["/og-image.png"],
-  },
-};
+  ogAlt: 'Transits per Ascendant - Bali Astrology',
+});
 
 export default function TransitsPerAscendantPage() {
   const schema = generateWebPageSchema(
-    "Transits per Ascendant",
-    "View daily transit Kundli charts rotated for each of the 12 Ascendants (Lagnas) calculated when the Ascendant reaches 15 degrees.",
-    "https://baliastrology.com/transits-per-ascendant"
+    title,
+    description,
+    `${SITE_URL}${path}`,
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Transits per Ascendant', path },
+    ]
   );
 
   return (

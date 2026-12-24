@@ -301,6 +301,38 @@ export default function NumerologyClientPage() {
           )}
 
         </div>
+
+        {/* Educational Guide for Numerology Systems */}
+        <section className="mt-10 bg-white border border-outline/20 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <h2 className="text-2xl font-normal font-headline text-on-surface">
+              How Vedic, Chaldean &amp; Pythagorean Numerology Work
+            </h2>
+            <p className="text-sm text-on-surface/80 font-body">
+              Understand the three core numbers derived from your birth date and full name.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-on-surface/90 font-body leading-relaxed">
+            <div className="bg-surface-bright rounded-2xl p-5 border border-outline/10 space-y-1.5">
+              <h3 className="text-base font-semibold font-headline text-on-surface">Mulank (Root Number)</h3>
+              <p>
+                Derived solely from your day of birth (1–31 reduced to 1–9). It governs core temperament, daily instinctive habits, and ruling planetary qualities (Surya through Ketu).
+              </p>
+            </div>
+            <div className="bg-surface-bright rounded-2xl p-5 border border-outline/10 space-y-1.5">
+              <h3 className="text-base font-semibold font-headline text-on-surface">Bhagyank (Destiny Path)</h3>
+              <p>
+                Calculated by summing every digit of your full birth date (day, month, and year). It reflects life direction, opportunities, and long-term karmic themes.
+              </p>
+            </div>
+            <div className="bg-surface-bright rounded-2xl p-5 border border-outline/10 space-y-1.5">
+              <h3 className="text-base font-semibold font-headline text-on-surface">Namank (Chaldean &amp; Pythagorean)</h3>
+              <p>
+                Evaluates your name&apos;s sound vibration under both ancient Chaldean (1–8 planetary mapping, widely paired with Vedic Jyotish) and modern Pythagorean (1–9) systems.
+              </p>
+            </div>
+          </div>
+        </section>
       </main>
 
       {isCalculated && (

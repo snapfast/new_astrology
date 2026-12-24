@@ -1,40 +1,38 @@
 import { Metadata } from 'next';
 import KPHoraryClientPage from './KPHoraryClientPage';
-import { getAlternates } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import { buildPageMetadata, generateWebPageSchema, SITE_URL } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "KP Prashna Kundli",
-  description: "Cast a KP Prashna chart online using a Horary number from 1 to 249.",
+const title = 'KP Prashna Kundli (1–249 Horary Astrology)';
+const description = 'Cast an online KP Prashna Horary chart using a sacred number from 1 to 249 (Krishnamurti Paddhati) for event timing and specific life questions.';
+const path = '/kp-horary';
+
+export const metadata: Metadata = buildPageMetadata({
+  title,
+  description,
+  path,
   keywords: [
-    "bali", "astro", "astrology", "india", "haryana", "miracle", "dharma", "remedy", "happiness",
-    "KP Prashna Kundli", "KP Horary", "Krishnamurti Paddhati", "Horary Astrology",
-    "Prashna Chart", "Bali astrology"
+    'KP Prashna Kundli', 'KP Horary Calculator', 'Krishnamurti Paddhati 1 to 249',
+    'Horary Astrology Online', 'KP Prashna Chart', 'Bali Astrology'
   ],
-  alternates: getAlternates("/kp-horary"),
-  openGraph: {
-    title: "KP Prashna Kundli | Bali Astrology",
-    description: "Cast a KP Prashna chart online using a Horary number from 1 to 249.",
-    url: "https://baliastrology.com/kp-horary",
-    siteName: "Bali Astrology",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "KP Prashna Kundli - Bali Astrology",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "KP Prashna Kundli | Bali Astrology",
-    description: "Cast a KP Prashna chart online using a Horary number from 1 to 249.",
-    images: ["/og-image.png"],
-  },
-};
+  ogAlt: 'KP Prashna Kundli (1-249) - Bali Astrology',
+});
 
 export default function KPHoraryPage() {
-  return <KPHoraryClientPage />;
+  const schema = generateWebPageSchema(
+    title,
+    description,
+    `${SITE_URL}${path}`,
+    [
+      { name: 'Home', path: '/' },
+      { name: 'KP Prashna (1-249)', path },
+    ]
+  );
+
+  return (
+    <>
+      <JsonLd data={schema} />
+      <KPHoraryClientPage />
+    </>
+  );
 }

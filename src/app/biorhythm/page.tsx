@@ -1,47 +1,32 @@
 import { Metadata } from 'next';
 import BiorhythmClientPage from './BiorhythmClientPage';
 import JsonLd from '@/components/JsonLd';
-import { generateWebPageSchema, getAlternates } from '@/lib/seo';
+import { buildPageMetadata, generateWebPageSchema, SITE_URL } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Biorhythm',
-  description: 'Track your physical, emotional, and intellectual Biorhythm cycles based on your birth date.',
+const title = 'Biorhythm Calculator — Physical, Emotional & Intellectual Cycles';
+const description = 'Track your daily physical, emotional, intellectual, and intuitive Biorhythm cycles based on your birth date for self-awareness and planning.';
+const path = '/biorhythm';
+
+export const metadata: Metadata = buildPageMetadata({
+  title,
+  description,
+  path,
   keywords: [
-    "bali", "astro", "astrology", "india", "haryana", "miracle", "dharma", "remedy", "happiness",
-    "Biorhythm Calculator", "Biorhythm system", "physical emotional intellectual cycles", "energy cycle tracker",
-    "biorhythm chart online", "personal energy peaks", "Pandit Rahul Bali tools",
-    "Panch Pakshi", "all 17 varga charts", "body biorhythms", "energy flow"
+    'Biorhythm Calculator', 'Physical Emotional Intellectual Cycles',
+    'Energy Cycle Tracker', 'Biorhythm Chart Online', 'Personal Energy Peaks'
   ],
-  alternates: getAlternates("/biorhythm"),
-  openGraph: {
-    title: 'Biorhythm | Bali Astrology',
-    description: 'Track your physical, emotional, and intellectual Biorhythm cycles based on your birth date.',
-    url: "https://baliastrology.com/biorhythm",
-    siteName: "Bali Astrology",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Biorhythm Calculator - Bali Astrology",
-      },
-    ],
-    locale: "en_US",
-    type: 'website',
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: 'Biorhythm | Bali Astrology',
-    description: 'Track your physical, emotional, and intellectual Biorhythm cycles based on your birth date.',
-    images: ["/og-image.png"],
-  },
-};
+  ogAlt: 'Biorhythm Calculator - Bali Astrology',
+});
 
 export default function BiorhythmPage() {
   const schema = generateWebPageSchema(
-    "Biorhythm",
-    "Track your physical, emotional, and intellectual Biorhythm cycles based on your birth date.",
-    "https://baliastrology.com/biorhythm"
+    title,
+    description,
+    `${SITE_URL}${path}`,
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Biorhythm Calculator', path },
+    ]
   );
 
   return (

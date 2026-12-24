@@ -1,0 +1,55 @@
+export interface VargaChartItem {
+  id: string;
+  name: string;
+  hi: string;
+  translit: string;
+  usage: string;
+}
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export const VARGA_CHARTS: VargaChartItem[] = [
+  { id: "D1", name: "Rashi / Lagna Chart", hi: "लग्न कुंडली", translit: "Lagna Kundli", usage: "Acts as the physical foundation of existence. Maps personality, health, longevity, physical features, and the primary blueprint of life." },
+  { id: "D2 (Parashara)", name: "Hora Chart", hi: "होरा कुंडली", translit: "Hora Kundli", usage: "Indicates wealth accumulation, liquid assets, resources, financial status, values, and family speech." },
+  { id: "D2 (Uma Shambhu)", name: "Uma Shambhu Hora Chart", hi: "उमा शंभू होरा कुंडली", translit: "Uma Shambhu Hora Kundli", usage: "An advanced divisional chart used to analyze spiritual wealth, dual energies, harmony, and divine grace." },
+  { id: "D3", name: "Drekkana Chart", hi: "द्रेष्काण कुंडली", translit: "Drekkana Kundli", usage: "Analyzes siblings, courage, determination, physical drive, short journeys, and overall vitality." },
+  { id: "D4", name: "Chaturthamsa Chart", hi: "चतुर्थांश कुंडली", translit: "Chaturthamsa Kundli", usage: "Focuses on landed properties, home environment, overall happiness, wealth assets, and fixed properties." },
+  { id: "D7", name: "Saptamsha Chart", hi: "सप्तांश कुंडली", translit: "Saptamsha Kundli", usage: "Deals with progeny, children, grandchildren, their health, legacy, and your creative potential." },
+  { id: "D9", name: "Navamsha Chart", hi: "नवांश कुंडली", translit: "Navamsha Kundli", usage: "The most vital divisional chart. Reveals spouse characteristics, marital life, partnerships, inner strength of planets, and spiritual growth after marriage." },
+  { id: "D10", name: "Dashamsha Chart", hi: "दशमांश कुंडली", translit: "Dashamsha Kundli", usage: "Analyzes career, professional achievements, business prospects, public status, authority, and accomplishments." },
+  { id: "D12", name: "Dwadashamsa Chart", hi: "द्वादशांश कुंडली", translit: "Dwadashamsa Kundli", usage: "Unlocks parent-child relationship, ancestral heritage, lineage karma, genetic patterns, and past karmas." },
+  { id: "D16", name: "Shodashamsa Chart", hi: "षोडशांश कुंडली", translit: "Shodashamsa Kundli", usage: "Represents vehicles, transport luxuries, mental peace, happiness, and comforts of materialistic life." },
+  { id: "D20", name: "Vimshamsa Chart", hi: "विंशांश कुंडली", translit: "Vimshamsa Kundli", usage: "Examines spiritual evolution, progress in meditation, deep devotion, religious accomplishments, and divine protection." },
+  { id: "D24", name: "Siddhamsa / Chaturvimshamsa", hi: "सिद्धांश कुंडली", translit: "Siddhamsa Kundli", usage: "Maps intellectual capacity, academic successes, professional learning, skill mastery, and research." },
+  { id: "D27", name: "Saptavimshamsa Chart", hi: "सप्तविंशांश कुंडली", translit: "Saptavimshamsa Kundli", usage: "Measures physical strength, subconscious blockages, vulnerabilities, physical stamina, and planetary energies." },
+  { id: "D30", name: "Trimsamsa Chart", hi: "त्रिंशांश कुंडली", translit: "Trimsamsa Kundli", usage: "Highlights miseries, accidents, health blockages, diseases, obstacles, and unresolved karma." },
+  { id: "D40", name: "Khavedamsa / Swavedamsa", hi: "खवेदांश कुंडली", translit: "Khavedamsa Kundli", usage: "Tracks the overall auspicious and inauspicious fruits of karma and ancestral legacy on the mother's side." },
+  { id: "D45", name: "Akshavedamsa Chart", hi: "अक्षवेदांश कुंडली", translit: "Akshavedamsa Kundli", usage: "Delineates deep character traits, integrity, ethics, and ancestral legacy on the father's side." },
+  { id: "D60", name: "Shashtiamsha Chart", hi: "षष्ट्यंश कुंडली", translit: "Shashtiamsha Kundli", usage: "Past-life karma verification. It is the ultra-high precision chart used to verify every single area of life and confirm planetary strength." },
+];
+
+export const GENERAL_FAQS: FaqItem[] = [
+  {
+    q: "What are Varga charts and why are they important in Vedic Astrology?",
+    a: "Varga charts are divisional charts. We divide a Rashi (30° zodiac sign) into smaller parts. Each part shows a different area of your life. For example, D9 Navamsha shows marriage and spouse characteristics, D10 Dashamsha shows career and public fame, and D30 Trimsamsa shows health and obstacles. While your main D1 Lagna Kundli shows your physical life, these Varga charts show the inner strength of the Grahas (planets) to give very deep and accurate predictions.",
+  },
+  {
+    q: "What is the Panch Pakshi Astrology system?",
+    a: "The Panch Pakshi system is a very powerful five-bird astrology system from South India. It is based on the five main elements (Pancha Mahabhutas). Your birth Nakshatra (lunar mansion) and the Paksha (waxing or waning phase of the Moon) decide which of the 5 birds is your personal bird (Falcon/Vulture, Owl, Crow, Rooster, Peacock). Each bird goes through 5 activities every day: Ruling, Eating, Walking, Sleeping, and Dying. 'Ruling' is when you are strongest, and 'Dying' is when you should avoid starting new work. This is highly useful for picking the best time (Muhurta) for daily activities.",
+  },
+  {
+    q: "How does the Biorhythm tracker assist in self-awareness?",
+    a: "The Biorhythm tracker is a way to map your natural life cycles from birth. Just like the Moon has its waxing and waning phases (Shukla and Krishna Paksha), your body and mind also have cycles. The physical cycle is 23 days (good for stamina), the emotional cycle is 28 days (good for feelings and creativity), and the intellectual cycle is 33 days (good for mental focus). By tracking these rising and falling waves, you can plan your important work during peak days and rest when your energies are low.",
+  },
+  {
+    q: "How are the planet positions (Grahas) and charts calculated on this platform?",
+    a: "We calculate the positions of all Grahas (Planets) using a highly precise astronomical library called 'astronomy-engine' from the open internet. This library uses advanced mathematical models to find the real physical positions of the celestial bodies in space (using Tropical or Sayana coordinates). To make this information useful for Vedic Astrology, we convert these coordinates into the Sidereal (Nirayana) system. We do this by applying the traditional Chitra Paksha Lahiri Ayanamsa, which corrects for the earth's natural wobble (precession of the equinoxes). This accurate math is what generates your correct Janam Kundli, all 17 Varga (divisional) charts, precise Vimshottari Dasha timings, and Daily Panchang elements (like Tithi, Nakshatra, Yoga, and Karana).",
+  },
+  {
+    q: "How can I book a personal verified consultation?",
+    a: "While automated digital charts provide an excellent starting reference, a direct consultation with Pandit Rahul Bali Ji is essential for personalized karmic remedies, precise time rectification, and life counseling. You can schedule a session via our Book Consultation page (/book-astrology-reading-online).",
+  },
+];

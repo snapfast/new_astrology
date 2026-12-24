@@ -2,47 +2,32 @@ import React from 'react';
 import { Metadata } from 'next';
 import PanchPakshiClientPage from './PanchPakshiClientPage';
 import JsonLd from '@/components/JsonLd';
-import { generateWebPageSchema, getAlternates } from '@/lib/seo';
+import { buildPageMetadata, generateWebPageSchema, SITE_URL } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Panch Pakshi',
-  description: 'Calculate your Panch Pakshi bird based on your birth Nakshatra. Understand its five astrological activity states for precise daily guidance and timing.',
+const title = 'Panch Pakshi Calculator & Daily Bird Muhurta';
+const description = 'Calculate your Panch Pakshi birth bird from your Janam Nakshatra and Paksha. Check daily Ruling, Eating, Walking, Sleeping, and Dying states for auspicious timing.';
+const path = '/panch-pakshi';
+
+export const metadata: Metadata = buildPageMetadata({
+  title,
+  description,
+  path,
   keywords: [
-    "bali", "astro", "astrology", "india", "haryana", "miracle", "dharma", "remedy", "happiness",
-    "Panch Pakshi", "Five Birds Astrology", "Nakshatra Bird", "Vedic Astrology Calculator",
-    "Ruling Bird", "Janam Nakshatra", "Panch Pakshi Activity Table", "Pandit Rahul Bali", "Aprakshya Planets",
-    "all 17 varga charts", "Biorhythm tracker", "Vedic system of five birds", "Pancha Pakshi"
+    'Panch Pakshi Calculator', 'Five Birds Astrology', 'Nakshatra Bird',
+    'Panch Pakshi Muhurta', 'Ruling Bird', 'Janam Nakshatra', 'Vedic Timing Calculator'
   ],
-  alternates: getAlternates("/panch-pakshi"),
-  openGraph: {
-    title: 'Panch Pakshi | Bali Astrology',
-    description: 'Calculate your Panch Pakshi bird based on your birth Nakshatra. Understand its five astrological activity states for precise daily guidance and timing.',
-    url: 'https://baliastrology.com/panch-pakshi',
-    siteName: "Bali Astrology",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Panch Pakshi Calculator - Bali Astrology",
-      },
-    ],
-    locale: "en_US",
-    type: 'website',
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: 'Panch Pakshi | Bali Astrology',
-    description: 'Calculate your Panch Pakshi bird based on your birth Nakshatra. Understand its five astrological activity states for precise daily guidance and timing.',
-    images: ["/og-image.png"],
-  },
-};
+  ogAlt: 'Panch Pakshi Calculator - Bali Astrology',
+});
 
 export default function Page() {
   const schema = generateWebPageSchema(
-    "Panch Pakshi",
-    "Calculate your Panch Pakshi bird based on your birth Nakshatra. Understand its five astrological activity states for precise daily guidance and timing.",
-    "https://baliastrology.com/panch-pakshi"
+    title,
+    description,
+    `${SITE_URL}${path}`,
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Panch Pakshi', path },
+    ]
   );
 
   return (

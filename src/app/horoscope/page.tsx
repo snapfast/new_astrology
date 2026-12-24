@@ -3,17 +3,13 @@ import HoroscopeClientPage from './HoroscopeClientPage';
 import { getAlternates } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: "Vedic Horoscope",
-  description: "Generate your free Vedic astrology birth chart (Kundli). Get planetary positions, divisional charts, and Vimshottari Dasha.",
-  keywords: [
-    "bali", "astro", "astrology", "india", "haryana", "miracle", "dharma", "remedy", "happiness",
-    "Free Vedic Horoscope", "Online Birth Chart", "Accurate Kundli Online", "Janam Kundali",
-    "divisional charts", "Vimshottari Dasha", "Pandit Bali astrology"
-  ],
+  title: "Vedic Birth Chart Report",
+  robots: { index: false, follow: true },
+  description: "View your generated Vedic astrology birth chart (Kundli), planetary positions, divisional charts, and Vimshottari Dasha.",
   alternates: getAlternates("/horoscope"),
   openGraph: {
-    title: "Vedic Horoscope | Bali Astrology",
-    description: "Generate your free Vedic astrology birth chart (Kundli). Get planetary positions, divisional charts, and Vimshottari Dasha.",
+    title: "Vedic Birth Chart Report | Bali Astrology",
+    description: "View your generated Vedic astrology birth chart (Kundli), planetary positions, divisional charts, and Vimshottari Dasha.",
     url: "https://baliastrology.com/horoscope",
     siteName: "Bali Astrology",
     images: [
@@ -29,8 +25,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vedic Horoscope | Bali Astrology",
-    description: "Generate your free Vedic astrology birth chart (Kundli).",
+    title: "Vedic Birth Chart Report | Bali Astrology",
+    description: "View your generated Vedic astrology birth chart (Kundli), planetary positions, divisional charts, and Vimshottari Dasha.",
     images: ["/og-image.png"],
   },
 };

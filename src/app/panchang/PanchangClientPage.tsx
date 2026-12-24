@@ -6,7 +6,6 @@ import Footer from '@/components/Footer';
 import PageHeader from '@/components/PageHeader';
 import { generateAstrologyData } from '@/lib/astrology';
 import { getFestivalsForDate, Festival } from '@/lib/festivals';
-import JsonLd from '@/components/JsonLd';
 import { useLanguage } from '@/context/LanguageContext';
 import ExploreTools from '@/components/ExploreTools';
 import DeepamIcon from '@/components/DeepamIcon';
@@ -234,25 +233,9 @@ const PanchangPage = () => {
     return monthlyFestivalsList;
   }, [monthlyFestivalsList, festivalFilter]);
 
-  const panchangSchema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Daily Panchang - Today's Vedic Tithi, Nakshatra & Muhurta",
-    "description": `Detailed Vedic Panchang for today. Tithi: ${panchang.tithi}, Nakshatra: ${panchang.nakshatra}, Yoga: ${panchang.yoga}, Rahu Kaal: ${panchang.rahuKaal}.`,
-    "author": {
-      "@type": "Person",
-      "name": "Pandit Rahul Bali"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Bali Astrology"
-    }
-  };
-
   return (
     <main className="min-h-screen bg-surface">
       <Navbar />
-      <JsonLd data={panchangSchema} />
 
       <PageHeader
         title={t.heroTitle}

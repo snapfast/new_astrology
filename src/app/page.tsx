@@ -8,64 +8,64 @@ import Testimonials from '@/components/Testimonials';
 import DailyPanchang from '@/components/DailyPanchang';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
-import { REVIEWS } from '@/lib/reviews';
-import { getAlternates } from '@/lib/seo';
+import { buildPageMetadata, SITE_URL } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Vedic Astrology Consultation | Pandit Rahul Bali Ji | 5 Star Google Rating",
   description: "Book a Vedic Astrology consultation with Pandit Rahul Bali Ji. 5 star Google rating service offering clear guidance and practical remedies.",
+  path: "/",
   keywords: [
-    "vedic astrology", "consultation", "rahul bali ji", "pandit rahul bali ji", "google rating",
-    "5 star google rating", "clear guidance", "practical remedies", "book consultation",
-    "bali", "astro", "astrology", "Janam Kundli", "D9 Navamsha", "Panch Pakshi"
+    "vedic astrology consultation", "pandit rahul bali ji", "5 star google rating",
+    "online kundli reading", "practical remedies", "Janam Kundli", "D9 Navamsha", "Panch Pakshi"
   ],
-  alternates: getAlternates("/"),
-};
+  ogAlt: "Vedic Astrology Consultation | Pandit Rahul Bali Ji",
+});
 
 export default function Home() {
-  const businessSchema = {
+  const homeSchema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Bali Astrology",
-    "image": "https://baliastrology.com/og-image.png",
-    "@id": "https://baliastrology.com",
-    "url": "https://baliastrology.com",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "customer support",
-      "email": "rahulbaliastrology@gmail.com"
-    },
-    "sameAs": [
-      "https://x.com/baliastrology",
-      "https://www.instagram.com/baliastrology",
-      "https://www.youtube.com/@RahulBaliAstrology",
-      "https://www.linkedin.com/in/rahulbaliastrology/",
-      "https://www.threads.net/@baliastrology"
-    ],
-    "description": "Book a Vedic Astrology consultation with Pandit Rahul Bali Ji. 5 star Google rating offering clear guidance and practical remedies.",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": REVIEWS.length.toString()
-    },
-    "review": REVIEWS.map(r => ({
-      "@type": "Review",
-      "author": {
-        "@type": "Person",
-        "name": r.name
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        "name": "Bali Astrology",
+        "alternateName": "Pandit Rahul Bali Ji",
+        "url": SITE_URL,
       },
-      "datePublished": r.date,
-      "reviewBody": r.review,
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5"
-      }
-    }))
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        "name": "Bali Astrology",
+        "url": SITE_URL,
+        "logo": {
+          "@type": "ImageObject",
+          "url": `${SITE_URL}/og-image.png`,
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Pandit Rahul Bali",
+          "url": `${SITE_URL}/about`,
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "rahulbaliastrology@gmail.com",
+        },
+        "sameAs": [
+          "https://x.com/baliastrology",
+          "https://www.instagram.com/baliastrology",
+          "https://www.youtube.com/@RahulBaliAstrology",
+          "https://www.linkedin.com/in/rahulbaliastrology/",
+          "https://www.threads.net/@baliastrology",
+        ],
+        "description": "Book a Vedic Astrology consultation with Pandit Rahul Bali Ji. 5 star Google rating offering clear guidance and practical remedies.",
+      },
+    ],
   };
 
   return (
     <main className="min-h-screen">
-      <JsonLd data={businessSchema} />
+      <JsonLd data={homeSchema} />
       <Navbar />
       <article>
         <Hero />

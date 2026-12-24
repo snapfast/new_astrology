@@ -1,40 +1,34 @@
 import { Metadata } from 'next';
 import PanchangClientPage from './PanchangClientPage';
-import { getAlternates } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import { buildPageMetadata, generateWebPageSchema, SITE_URL } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Daily Panchang",
-  description: "Get the Daily Panchang for today. View Vedic timing for Tithi, Nakshatra, Yoga, Karana, and Rahu Kaal.",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Daily Panchang Today — Tithi, Nakshatra, Yoga & Muhurta",
+  description: "View Today's Vedic Daily Panchang with live Tithi, Nakshatra, Yoga, Karana, Rahu Kaal, Abhijit Muhurta, sunrise/sunset timings, and Hindu festivals.",
+  path: "/panchang",
   keywords: [
-    "bali", "astro", "astrology", "india", "haryana", "miracle", "dharma", "remedy", "happiness",
     "Daily Panchang", "Today Panchang", "Vedic Panchang", "Tithi Today", "Nakshatra Today",
     "Rahu Kaal Today", "Abhijit Muhurta", "Vedic Calendar", "Hindu Calendar", "Auspicious Timings"
   ],
-  alternates: getAlternates("/panchang"),
-  openGraph: {
-    title: "Daily Panchang | Bali Astrology",
-    description: "Get the Daily Panchang for today. View Vedic timing for Tithi, Nakshatra, Yoga, Karana, and Rahu Kaal.",
-    url: "https://baliastrology.com/panchang",
-    siteName: "Bali Astrology",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Daily Panchang - Bali Astrology",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Daily Panchang | Bali Astrology",
-    description: "Get the Daily Panchang for today. View Vedic timing for Tithi, Nakshatra, Yoga, Karana, and Rahu Kaal.",
-    images: ["/og-image.png"],
-  },
-};
+  ogAlt: "Daily Panchang - Bali Astrology",
+});
 
 export default function PanchangPage() {
-  return <PanchangClientPage />;
+  const schema = generateWebPageSchema(
+    "Daily Panchang Today",
+    "View Today's Vedic Daily Panchang with live Tithi, Nakshatra, Yoga, Karana, Rahu Kaal, Abhijit Muhurta, and Hindu festivals.",
+    `${SITE_URL}/panchang`,
+    [
+      { name: "Home", path: "/" },
+      { name: "Daily Panchang", path: "/panchang" },
+    ]
+  );
+
+  return (
+    <>
+      <JsonLd data={schema} />
+      <PanchangClientPage />
+    </>
+  );
 }

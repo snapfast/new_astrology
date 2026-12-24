@@ -1,46 +1,32 @@
 import { Metadata } from 'next';
 import HoraClientPage from './HoraClientPage';
 import JsonLd from '@/components/JsonLd';
-import { generateWebPageSchema, getAlternates } from '@/lib/seo';
+import { buildPageMetadata, generateWebPageSchema, SITE_URL } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Planetary Hours (Hora)",
-  description: "Calculate Vedic planetary hours (Hora) based on Brihat Parasara Hora Shastra. Find the active Hora lord.",
+const title = 'Planetary Hours (Hora) Calculator Today';
+const description = 'Calculate Vedic planetary hours (Hora) based on Brihat Parasara Hora Shastra. Find the active Hora lord and favorable daily timings.';
+const path = '/hora';
+
+export const metadata: Metadata = buildPageMetadata({
+  title,
+  description,
+  path,
   keywords: [
-    "bali", "astro", "astrology", "india", "haryana", "miracle", "dharma", "remedy", "happiness",
-    "Planetary Hours", "Hora Calculator", "Vedic Hora", "Hora Lord Today", "Brihat Parasara Hora Shastra",
-    "Auspicious Hours", "Vedic Muhurta", "Planet Hours", "Astro Hours", "Auspicious Timings"
+    'Planetary Hours', 'Hora Calculator', 'Vedic Hora', 'Hora Lord Today',
+    'Brihat Parasara Hora Shastra', 'Auspicious Hours', 'Vedic Muhurta'
   ],
-  alternates: getAlternates("/hora"),
-  openGraph: {
-    title: "Planetary Hours (Hora) | Bali Astrology",
-    description: "Calculate Vedic planetary hours (Hora) based on Brihat Parasara Hora Shastra. Find the active Hora lord.",
-    url: "https://baliastrology.com/hora",
-    siteName: "Bali Astrology",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Planetary Hours (Hora) - Bali Astrology",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Planetary Hours (Hora) | Bali Astrology",
-    description: "Calculate Vedic planetary hours (Hora) based on Brihat Parasara Hora Shastra. Find the active Hora lord.",
-    images: ["/og-image.png"],
-  },
-};
+  ogAlt: 'Planetary Hours (Hora) - Bali Astrology',
+});
 
 export default function HoraPage() {
   const schema = generateWebPageSchema(
-    "Planetary Hours (Hora)",
-    "Calculate Vedic planetary hours (Hora) based on Brihat Parasara Hora Shastra. Find the active Hora lord.",
-    "https://baliastrology.com/hora"
+    title,
+    description,
+    `${SITE_URL}${path}`,
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Planetary Hours (Hora)', path },
+    ]
   );
 
   return (

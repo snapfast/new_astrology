@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getAlternates } from '@/lib/seo';
+import { buildPageMetadata } from '@/lib/seo';
 
 export interface StotraVerse {
   id: number;
@@ -1053,32 +1053,11 @@ export const STOTRAS_BY_SLUG: Record<StotraDocument['slug'], StotraDocument> = S
 
 export function getStotraMetadata(slug: StotraDocument['slug']): Metadata {
   const stotra = STOTRAS_BY_SLUG[slug];
-  return {
+  return buildPageMetadata({
     title: stotra.metaTitle,
     description: stotra.metaDescription,
+    path: stotra.href,
     keywords: stotra.keywords,
-    alternates: getAlternates(stotra.href),
-    openGraph: {
-      title: `${stotra.metaTitle} | Bali Astrology`,
-      description: stotra.metaDescription,
-      url: `https://baliastrology.com${stotra.href}`,
-      siteName: 'Bali Astrology',
-      images: [
-        {
-          url: '/og-image.png',
-          width: 1200,
-          height: 630,
-          alt: `${stotra.metaTitle} - Bali Astrology`,
-        },
-      ],
-      locale: 'en_US',
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${stotra.metaTitle} | Bali Astrology`,
-      description: stotra.metaDescription,
-      images: ['/og-image.png'],
-    },
-  };
+    ogAlt: `${stotra.metaTitle} - Bali Astrology`,
+  });
 }

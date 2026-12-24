@@ -6,41 +6,18 @@ import PageHeader from '@/components/PageHeader';
 import ChartGeneration from '@/components/ChartGeneration';
 import JsonLd from '@/components/JsonLd';
 import ExploreTools from '@/components/ExploreTools';
-import { getAlternates } from '@/lib/seo';
+import { buildPageMetadata, generateBreadcrumbSchema, generateFAQSchema, SITE_URL } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Free Kundli",
-  description: "Generate your Free Kundli online. Get Janam Kundali, Vedic horoscope charts, and planetary positions.",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Free Kundli Online & Janam Kundali Generator",
+  description: "Generate your Free Kundli online with Chitra Paksha Lahiri Ayanamsa. Get Lagna (D1), Navamsha (D9), Vimshottari Dasha, and planetary positions.",
+  path: "/free-horoscope",
   keywords: [
-    "bali", "astro", "astrology", "india", "haryana", "miracle", "dharma", "remedy", "happiness",
     "Free Kundli", "Online Kundli", "Janam Kundali", "Vedic Horoscope", "Birth Chart",
-    "Free Astrology Report", "Kundali Matching", "Lagna Chart", "Navamsha Chart",
-    "Vedic Astrology Online", "Accurate Kundli", "Pandit Rahul Bali", "Astrology Chart"
+    "Lagna Chart", "Navamsha Chart", "Vimshottari Dasha", "Pandit Rahul Bali"
   ],
-  alternates: getAlternates("/free-horoscope"),
-  openGraph: {
-    title: "Free Kundli | Bali Astrology",
-    description: "Generate your Free Kundli online. Get Janam Kundali, Vedic horoscope charts, and planetary positions.",
-    url: "https://baliastrology.com/free-horoscope",
-    siteName: "Bali Astrology",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Free Kundli Online - Bali Astrology",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Free Kundli | Bali Astrology",
-    description: "Generate your Free Kundli online with Pandit Rahul Bali. Get accurate Janam Kundali, detailed Vedic horoscope charts (D1, D3, D9).",
-    images: ["/og-image.png"],
-  },
-};
+  ogAlt: "Free Kundli Online - Bali Astrology",
+});
 
 export default function FreeHoroscopePage() {
   const jsonLd = {
@@ -49,49 +26,43 @@ export default function FreeHoroscopePage() {
     "name": "Bali Astrology Free Kundli Generator",
     "operatingSystem": "Web",
     "applicationCategory": "LifestyleApplication",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "ratingCount": "1250"
-    },
+    "url": `${SITE_URL}/free-horoscope`,
     "offers": {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "INR"
     },
-    "description": "Professional Vedic Kundli generator using high-precision astronomical algorithms for accurate planetary positions and divisional charts."
+    "description": "Free Vedic Kundli generator using Chitra Paksha Lahiri Ayanamsa for accurate planetary positions, divisional charts, and Vimshottari Dasha."
   };
 
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How accurate is this online Kundli?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Our free online Kundli generator uses precise astronomical algorithms and the traditional Chitra Paksha Lahiri Ayanamsa to ensure the highest level of accuracy for planetary positions and Lagna calculations."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What details are needed for Janam Kundali?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "To generate an accurate Janam Kundali, you need your exact Date of Birth, Time of Birth, and Place of Birth (City/Country)."
-        }
-      },
-    ]
-  };
+  const faqJsonLd = generateFAQSchema([
+    {
+      q: "How accurate is this free online Kundli?",
+      a: "Our generator uses advanced astronomical libraries to ensure that planetary longitudes and house cusps are calculated with scientific accuracy based on your specific birth details.",
+    },
+    {
+      q: "Can I use this birth chart for matching?",
+      a: "Yes, the planetary positions and Nakshatra details provided in this chart are perfect for Gun Milan and general compatibility analysis.",
+    },
+    {
+      q: "Why are divisional charts (Varga) important?",
+      a: "Divisional charts like Navamsha (D9) reveal the internal strength of planets that might not be visible in the main D1 chart, providing a more granular understanding of your life.",
+    },
+  ]);
+
+  const breadcrumbJsonLd = generateBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Free Kundli Online", path: "/free-horoscope" },
+  ]);
 
   return (
     <main className="min-h-screen bg-surface">
       <Navbar />
 
-      {/* JSON-LD for extreme SEO */}
+      {/* JSON-LD for structured SEO */}
       <JsonLd data={jsonLd} />
       <JsonLd data={faqJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
 
       <PageHeader
         title="Free Kundli Online"
